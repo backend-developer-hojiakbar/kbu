@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend-Backend Integration Test</title>
+</head>
+<body>
+    <h1>Frontend-Backend Integration Test</h1>
+    <button onclick="runTest()">Run Integration Test</button>
+    <div id="results" style="margin-top: 20px; white-space: pre-line;"></div>
+
+    <script>
+        async function runTest() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = 'Running tests...\n';
+            
+            try {
+                // Test fetching services
+                resultsDiv.innerHTML += 'Testing services endpoint...\n';
+                const servicesResponse = await fetch('http://localhost:8000/api/services/');
+                if (!servicesResponse.ok) {
+                    throw new Error(`HTTP error! status: ${servicesResponse.status}`);
+                }
+                const services = await servicesResponse.json();
+                resultsDiv.innerHTML += `✓ Successfully fetched ${services.length} services from backend\n`;
+                
+                // Test fetching featured services
+                resultsDiv.innerHTML += 'Testing featured services endpoint...\n';
+                const featuredResponse = await fetch('http://localhost:8000/api/services/featured/');
+                if (!featuredResponse.ok) {
+                    throw new Error(`HTTP error! status: ${featuredResponse.status}`);
+                }
+                const featured = await featuredResponse.json();
+                resultsDiv.innerHTML += `✓ Successfully fetched ${featured.length} featured services from backend\n`;
+                
+                // Test fetching a specific service
+                if (services.length > 0) {
+                    resultsDiv.innerHTML += 'Testing specific service endpoint...\n';
+                    const serviceId = services[0].id;
+                    const serviceResponse = await fetch(`http://localhost:8000/api/services/${serviceId}/`);
+                    if (!serviceResponse.ok) {
+                        throw new Error(`HTTP error! status: ${serviceResponse.status}`);
+                    }
+                    const service = await serviceResponse.json();
+                    resultsDiv.innerHTML += `✓ Successfully fetched service "${service.title}" from backend\n`;
+                }
+                
+                resultsDiv.innerHTML += '\n🎉 All integration tests passed!';
+            } catch (error) {
+                resultsDiv.innerHTML += `\n❌ Integration test failed: ${error.message}`;
+                console.error('Test failed:', error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Integration Test</title>
+</head>
+<body>
+    <h1>Frontend to Backend Integration Test</h1>
+    <button onclick="testServices()">Test Services API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testServices() {
+            try {
+                const response = await fetch('http://localhost:8000/api/services/');
+                const services = await response.json();
+                document.getElementById('result').innerHTML = `
+                    <h2>Success!</h2>
+                    <p>Retrieved ${services.length} services from backend.</p>
+                    <ul>
+                        ${services.slice(0, 3).map(service => `<li>${service.title}</li>`).join('')}
+                    </ul>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h2>Error:</h2>
+                    <p>${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
