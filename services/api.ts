@@ -3,6 +3,8 @@ import { Service, ServiceCategory, NewsArticle, EducationResource, User, ChatMes
 const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
 // Helper function to handle API requests
+// Helper function to handle API requests
+// Helper function to handle API requests
 const apiRequest = async (endpoint: string, options: RequestInit = {}) => {
   const url = `${API_BASE_URL}${endpoint}`;
   const defaultOptions: RequestInit = {
