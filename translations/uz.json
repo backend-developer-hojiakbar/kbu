@@ -1,0 +1,796 @@
+{
+  "language": "Lotincha",
+  "navigation": {
+    "home": "Bosh sahifa",
+    "services": "Xizmatlar",
+    "news": "Yangiliklar",
+    "education": "Ta'lim",
+    "businessAssistant": "Biznes Yordamchi",
+    "appeals": "Murojaatlar",
+    "membership": "A'zo bo'lish",
+    "about": "Biz haqimizda",
+    "login": "Kirish",
+    "accessibility": "Maxsus imkoniyatlar",
+    "menu": "Menyu",
+    "startupMentor": "Startap Mentor",
+    "aiAssistant": "AI Yordamchi"
+  },
+  "startupMentor": {
+    "description": "G'oyadan global bozorga chiqquncha bo'lgan yo'lda sizning ishonchli maslahatchingiz.",
+    "welcomeMessage": "Assalomu alaykum! Men Startap Ustoz, sizning shaxsiy startap mentoringizman. G'oyangizni O'zbekistondagi muvaffaqiyatli biznesga aylantirishga yordam beraman. Keling, loyihangiz haqida suhbatlashamiz!",
+    "errorMessage": "Kechirasiz, mentor bilan bog'lanishda xatolik yuz berdi. Iltimos, sahifani yangilang.",
+    "responseErrorMessage": "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+    "loading": "Startap Mentor yuklanmoqda...",
+    "placeholder": "Startapingiz haqida savol bering...",
+    "prompts": {
+      "ideaValidation": "Mening g'oyamni qanday tekshirsam bo'ladi?",
+      "mvp": "MVP nima degani?",
+      "fundraising": "Investorlarni qanday topish mumkin?",
+      "teamBuilding": "Startapim uchun jamoani qanday yig'ish kerak?"
+    }
+  },
+  "homepage": {
+    "hero": {
+      "title": "O'zbekiston tadbirkorlari uchun raqamli yordamchi",
+      "subtitle": "raqamli yordamchi",
+      "description": "Biznesingizni boshlash, rivojlantirish va kengaytirish uchun barcha kerakli xizmatlar bir joyda.",
+      "cta": "Boshlash"
+    },
+    "search": {
+      "title": "Qayerdan boshlashni bilmasangiz...",
+      "subtitle": "Savolingizni yozing - AI yordamchi sizga mos xizmatlarni tavsiya etadi",
+      "placeholder": "Masalan: 'Biznesni ro'yxatdan o'tkazish', 'Soliq hisoboti', 'Kredit olish'...",
+      "label": "Savol yoki kalit so'z kiriting",
+      "button": "Izlash"
+    },
+    "cta": {
+      "title": "Biznesingizni bugun rivojlantirishni boshlang",
+      "subtitle": "KBU HUB platformasi orqali o'zbekiston tadbirkorlari uchun mo'ljallangan barcha raqamli xizmatlardan foydalaning"
+    },
+    "services": {
+      "title": "Bizning xizmatlar",
+      "subtitle": "Biznesingizning barcha jihatlar uchun ilg'or yechimlar",
+      "viewAll": "Barcha xizmatlarni ko'rish"
+    },
+    "roadmap": {
+      "title": "Biznesingizni rivojlantirish yo'riqnomasi",
+      "subtitle": "Har bir bosqichda sizga yordam beradigan xizmatlar bilan tanishing",
+      "steps": [
+        {
+          "title": "Ro'yxatdan o'tish",
+          "description": "Biznesingizni onlayn tarzda ro'yxatdan o'tkazing va kerakli hujjatlarni oling."
+        },
+        {
+          "title": "Soliq rejalashtirish",
+          "description": "Optimal soliq sxemasini tanlang va moliyaviy rejalashtirish bo'yicha maslahat oling."
+        },
+        {
+          "title": "Bozorga kirish",
+          "description": "Mijozlarni jalb qilish, marketing va sotuvlar strategiyasini ishlab chiqing."
+        },
+        {
+          "title": "Kengaytirish",
+          "description": "Biznesingizni kengaytirish, jamoa yig'ish va investitsiya jalb qilish."
+        }
+      ]
+    },
+    "news": {
+      "title": "So'nggi yangiliklar",
+      "subtitle": "Kichik biznes sohasidagi so'nggi o'zgarishlardan xabarдор bo'ling"
+    },
+    "education": {
+      "title": "Ta'lim resurslari",
+      "subtitle": "Bizning ta'lim resurslarimiz bilan biznesingizni rivojlantrishni o'rganing",
+      "viewAll": "Barcha resurslarni ko'rish"
+    },
+    "partners": {
+      "title": "Bizning hamkorlar",
+      "subtitle": "Sifatli xizmatlar taqdim etishda bizga yordam beruvchi ishonchli hamkorlar"
+    },
+    "testimonials": {
+      "title": "Mijozlar fikrlari",
+      "subtitle": "Mijozlarimiz bizning xizmatlarimiz haqida nima deydi"
+    },
+    "successSummit": {
+      "title": "Biznesingizni Muvaffaqiyat Cho'qqisiga Olib Chiqing",
+      "subtitle": "O'zbekiston tadbirkorlari uchun maxsus ishlab chiqilgan strategik yo'riqnoma - biznesingizni keyingi bosqichga olib chiqish uchun.",
+      "cta": "Batafsil ma'lumot oling",
+      "steps": [
+        {
+          "title": "Baholash va Tashxis",
+          "description": "Biznesingizning joriy holatini tahlil qilamiz, kuchli va zaif tomonlarini aniqlaymiz."
+        },
+        {
+          "title": "Strategik Rejalashtirish",
+          "description": "Maqsadlaringizga mos keladigan individual rivojlanish strategiyasini ishlab chiqamiz."
+        },
+        {
+          "title": "Amalga Oshirish va Nazorat",
+          "description": "Rejalashtirilgan choralarni amalga oshiramiz va natijalarni muntazam nazorat qilamiz."
+        }
+      ]
+    },
+    "testimonialsSection": {
+      "title": "Mijozlarimiz biz haqimizda",
+      "subtitle": "O'zbekiston tadbirkorlari bizning platformamizdan qanday foydalanayotganini bilib oling"
+    }
+  },
+  "services": {
+    "title": "Biznes uchun",
+    "highlight": "Onlayn Xizmatlar",
+    "subtitle": "KBU HUB biznes yuritishni osonlashtirish uchun keng ko'lamli raqamli xizmatlarni taklif etadi. Barcha jarayonlarni bir joyda, tez va qulay amalga oshiring.",
+    "searchPlaceholder": "Xizmatlarni qidirish (masalan, 'soliq', 'kredit'...)",
+    "searchLabel": "Xizmatlarni qidirish",
+    "filterByCategory": "Toifa bo'yicha filtrlash:",
+    "allCategories": "Barcha toifalar",
+    "categoriesTitle": "Kategoriyalar",
+    "consultationAvailable": "Maslahat mavjud",
+    "integrations": "Integratsiyalar",
+    "faq": "Savol-javoblar",
+    "noResultsTitle": "Hech narsa topilmadi",
+    "noResultsDescription": "Qidiruv mezonlaringizga mos xizmatlar topilmadi. Kalit so'zni o'zgartirib ko'ring yoki kategoriya filtrini tozalang."
+  },
+  "news": {
+    "title": "So'nggi yangiliklar va tadbirlar",
+    "subtitle": "Qonunchilikdagi so'nggi o'zgarishlar, kichik biznes sohasidagi yangiliklar va bo'lajak tadbirlar haqida xabardor bo'ling.",
+    "searchPlaceholder": "Yangiliklarni qidirish...",
+    "noResults": "Qidiruvingizga mos keladigan yangiliklar topilmadi.",
+    "readMore": "Batafsil"
+  },
+  "education": {
+    "title": "Ta'lim resurslari",
+    "subtitle": "Bizning ta'lim resurslarimiz bilan biznesingizni rivojlantrishni o'rganing",
+    "searchPlaceholder": "Ta'lim resurslarini qidirish...",
+    "noResults": "Qidiruvingizga mos keladigan ta'lim resurslari topilmadi."
+  },
+  "educationPage": {
+    "title": "Ta'lim",
+    "highlight": "resurslari",
+    "description": "Bizning ta'lim resurslarimiz bilan biznesingizni rivojlantirishni o'rganing",
+    "buttonText": "Batafsil"
+  },
+  "appeals": {
+    "title": "Ariza yuborish",
+    "subtitle": "Savollaringiz, takliflaringiz yoki shikoyatlaringiz bormi? Ariza yuboring va biz siz bilan bog'lanamiz.",
+    "form": {
+      "fullName": "Familiya ism sharif",
+      "organization": "Tashkilot",
+      "tin": "Soliq to'lovchisi identifikatsiya raqami (STIR)",
+      "phone": "Telefon raqami",
+      "email": "Elektron pochta manzili",
+      "appealType": "Murojaat turi",
+      "subject": "Mavzu",
+      "message": "Xabar",
+      "file": "Fayl biriktirish",
+      "submit": "Ariza yuborish",
+      "offer": "Taklif",
+      "application": "Ariza",
+      "complaint": "Shikoyat"
+    }
+  },
+  "membership": {
+    "title": "A'zo bo'lish",
+    "subtitle": "Bizning korxona egalari jamoatimizga qo'shiling va eksklyuziv imkoniyatlarga ega bo'ling",
+    "benefits": {
+      "title": "A'zolik afzalliklari",
+      "items": [
+        "Barcha xizmatlardan chegirma asosida foydalanish",
+        "Mutaxassislар bilan ustuvor maslahat",
+        "Eksklyuziv tadbirlar va seminarlarda ishtirok etish",
+        "Boshqa a'zolar bilan bog'lanish imkoniyati",
+        "Ta'lim resurslari va o'quv materiallariga kirish"
+      ]
+    },
+    "registration": {
+      "title": "Ro'yxatdan o'tish shakli",
+      "fullName": "Familiya ism sharif",
+      "organization": "Tashkilot nomi",
+      "tin": "Soliq to'lovchisi identifikatsiya raqami (STIR)",
+      "phone": "Telefon raqami",
+      "email": "Elektron pochta manzili",
+      "password": "Parol",
+      "confirmPassword": "Parolni tasdiqlash",
+      "register": "Ro'yxatdan o'tish"
+    }
+  },
+  "membershipPage": {
+    "title": "Uyushmaga a'zo bo'lish",
+    "description": "O'zbekiston tadbirkorlari hamjamiyatiga qo'shiling va biznesingiz uchun yangi imkoniyatlar eshigini oching.",
+    "alreadyMember": {
+      "title": "Siz allaqachon a'zosiz!",
+      "description": "Bu sizning a'zolik sertifikatingiz. Xizmatlardan foydalanishda davom etishingiz mumkin."
+    },
+    "benefits": {
+      "title": "A'zolikning afzalliklari",
+      "allServices": "Barcha 60+ xizmatlardan cheklovlarsiz foydalanish.",
+      "legalAdvice": "Uyushma yuristlaridan bepul dastlabki maslahatlar.",
+      "networking": "Tadbirkorlar hamjamiyatiga qo'shilish va networking imkoniyati.",
+      "educationalMaterials": "Biznesni rivojlantirishga oid eksklyuziv o'quv materiallari."
+    },
+    "form": {
+      "title": "Onlayn Ro'yxatdan o'tish",
+      "description": "A'zo bo'lish uchun E-IMZO elektron raqamli imzo kalitingiz bilan tizimga kiring. Ma'lumotlaringiz avtomatik tarzda to'ldiriladi.",
+      "submit": "E-IMZO bilan a'zo bo'lish",
+      "submitting": "Tasdiqlanmoqda..."
+    }
+  },
+  "about": {
+    "title": "Biz haqimizda",
+    "mission": {
+      "title": "Bizning vazifamiz",
+      "content": "O'zbekistondagi kichik va o'rta biznesni rivojlantrishni qo'llab-quvvatlash va manbaalar ta'minlash."
+    },
+    "vision": {
+      "title": "Bizning ko'rinishimiz",
+      "content": "Markaziy Osiyoda biznes qo'llab-quvvatlash bo'yicha yetakchi platforma bo'lib, korxona egalariга muvaffaqiyat va o'sishga yettirish."
+    },
+    "team": {
+      "title": "Bizning jamoa",
+      "content": "Bizda korxona egalari va kichik biznes egalariни qo'llab-quvvatlashga bag'ishlangan tajribali professional lar jamoasi mavjud."
+    }
+  },
+  "aboutPage": {
+    "title": "Biz haqimizda",
+    "description": "Kichik Biznes Uyushmasi (KBU) O'zbekiston Respublikasi Vazirlar Mahkamasining 2024-yil 29-maydagi 313-son qarori asosida tashkil etilgan. KBUning asosiy maqsadi kichik biznes sub'ektlarining rivojlanishini qo'llab-quvvatlash, ularning raqobatbardoshligini oshirish, yangi ish o'rinlarini yaratish va milliy iqtisodiyotni rivojlantirishga hissa qo'shishdir.",
+    "linkText": "KBU Nizomi",
+    "description2": "bilan tanishing.",
+    "mission": {
+      "tagline": "Bizning vazifamiz",
+      "title": "Kichik biznesni rivojlantirish",
+      "description1": "Kichik Biznes Uyushmasi sifati bilan biz kichik biznes sub'ektlarining rivojlanishini rag'batlantirish, ularning raqobatbardoshligini oshirish, yangi ish o'rinlarini yaratish va milliy iqtisodiyotni rivojlantirishga hissa qo'shish uchun faoliyat yuritamiz.",
+      "description2": "Biz O'zbekiston bo'ylab kichik biznes sub'ektlariga qo'llab-quvvatlash ko'rsatish, ularning huquqlarini himoya qilish va ularning manfaatlarini ifodalash bilan shug'ullanamiz.",
+      "description3": "Uyushma a'zolari o'rtasida hamkorlikni rivojlantirish, tajriba almashish, bilim va ko'nikmalarni oshirish bo'yicha ish olib boramiz.",
+      "imageAlt": "Kichik biznes rivojlanishi"
+    },
+    "values": {
+      "tagline": "Bizning qadriyatlarimiz",
+      "title": "Qo'llab-quvvatlashning asosiy tamoyillari",
+      "support": {
+        "title": "Qo'llab-quvvatlash",
+        "description": "Har bir kichik biznes sub'ektiga individual yondashuv va kerakli resurslar bilan ta'minlash."
+      },
+      "innovation": {
+        "title": "Innovatsiyalar",
+        "description": "Zamonaviy texnologiyalardan foydalanish va raqamli transformatsiyani rag'batlantirish."
+      },
+      "transparency": {
+        "title": "Shaffoflik",
+        "description": "Barcha jarayonlarda ochiqlik, hisobvorlik va axborot almashinish."
+      },
+      "community": {
+        "title": "Jamiyat",
+        "description": "Kichik biznes sub'ektlari o'rtasida hamjamiyatni rivojlantirish va tarmoqlar hosil qilish."
+      }
+    },
+    "goals": {
+      "tagline": "Bizning maqsadlarimiz",
+      "title": "Rivojlanish yo'nalishlari",
+      "registration": "Biznesni ro'yxatdan o'tkazish",
+      "aiAssistant": "Sun'iy intellekt yordamchisi",
+      "financialSupport": "Moliyaviy qo'llab-quvvatlash",
+      "export": "Eksport imkoniyatlari",
+      "accelerator": "Biznes akseleratorlari",
+      "taxReporting": "Soliq hisoboti"
+    }
+  },
+  "footer": {
+    "copyright": "© {year} Kichik Biznes Uyushmasi. Barcha huquqlar himoyalangan.",
+    "quickLinks": "Tezkor havolalar",
+    "contactInfo": "Aloqa ma'lumotlari",
+    "address": "Toshkent sh., Yakkasaroy tumani, Sh.Rustaveli ko'chasi, 8-uy",
+    "phone": "+998 55 510 31 31",
+    "email": "kbu-2025@umail.uz",
+    "organizationName": "Kichik Biznes Uyushmasi",
+    "description": "Kichik biznes vakillari uchun yagona, universal raqamli platforma.",
+    "qrCodeDescription": "Ijtimoiy tarmoqlarga tezkor o'tish.",
+    "creator": "Yaratuvchi",
+    "supporter": "Qo'llab-quvvatlovchi"
+  },
+  "assistant": {
+    "description": "Biznesingizga oid savollaringiz bormi? Ro'yxatdan o'tish, soliqlar, marketing va boshqa mavzularda yordam beramiz.",
+    "welcomeMessage": "Assalomu alaykum! Men 'KBU Maslahatchi'man. Biznesingizga oid istalgan savolingizga javob berishga tayyorman.",
+    "errorMessage": "Kechirasiz, sun'iy intellekt bilan bog'lanishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring.",
+    "responseErrorMessage": "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+    "loading": "AI Yordamchi yuklanmoqda...",
+    "placeholder": "Savolingizni shu yerga yozing...",
+    "prompts": {
+      "yttVsMchj": "YaTT va MChJ o'rtasida qanday farq bor?",
+      "turnoverTax": "Aylanma soliq haqida ma'lumot bering.",
+      "businessPlan": "Biznes-reja tuzishda yordam bering."
+    }
+  },
+  "contactPage": {
+    "title": "Biz bilan",
+    "highlight": "bog'laning",
+    "description": "Savollaringiz, takliflaringiz yoki hamkorlik bo'yicha murojaatlaringiz bormi? Biz bilan bog'laning, biz sizga yordam berishdan mamnunmiz.",
+    "info": {
+      "address": {
+        "title": "Manzilimiz",
+        "value": "Toshkent shahri Yakkasaroy tumani Sh.Rustaveli ko'chasi 8 uy"
+      },
+      "phone": {
+        "title": "Telefon raqam",
+        "value": "+998 55 510 31 31"
+      },
+      "email": {
+        "title": "Elektron Aloqa",
+        "umail": "Umail",
+        "umailValue": "kbu-2025@umail.uz",
+        "exat": "E-XAT",
+        "exatValue": "KBU25@exat.uz"
+      },
+      "details": {
+        "title": "Tashkilot Rekvizitlari",
+        "tin": "STIR (INN)",
+        "tinValue": "555103131",
+        "edo": "EDO",
+        "edoValue": "Kichik biznes uyushmasi"
+      }
+    },
+    "form": {
+      "title": "Murojaat yuborish",
+      "name": {
+        "label": "To'liq ismingiz"
+      },
+      "email": {
+        "label": "Elektron pochta"
+      },
+      "message": {
+        "label": "Xabaringiz"
+      },
+      "submit": "Yuborish",
+      "success": {
+        "title": "Rahmat!",
+        "description": "Xabaringiz muvaffaqiyatli yuborildi. Tez orada siz bilan bog'lanamiz."
+      },
+      "errors": {
+        "messageRequired": "Iltimos, xabaringizni kiriting."
+      }
+    }
+  },
+  "loginPage": {
+    "title": "Tizimga kirish",
+    "subtitle": "KBU HUB platformasiga kirish",
+    "form": {
+      "username": {
+        "label": "Foydalanuvchi nomi",
+        "placeholder": "Foydalanuvchi nomi"
+      },
+      "password": {
+        "label": "Parol",
+        "placeholder": "Parol"
+      },
+      "submit": "Kirish"
+    },
+    "backToHome": "Bosh sahifaga qaytish",
+    "errors": {
+      "missingCredentials": "Iltimos, foydalanuvchi nomi va parolni kiriting",
+      "invalidCredentials": "Noto'g'ri foydalanuvchi nomi yoki parol",
+      "loginFailed": "Kirishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring."
+    }
+  },
+  "accessibilityPanel": {
+    "title": "Maxsus imkoniyatlar",
+    "resetSettings": "Sozlamalarni tiklash",
+    "highContrast": {
+      "label": "Yuqori kontrast"
+    },
+    "fontSize": {
+      "label": "Shrift o'lchami",
+      "decrease": "Shriftni kichraytirish",
+      "increase": "Shriftni kattalashtirish"
+    },
+    "textToSpeech": {
+      "label": "Matnni o'qish",
+      "readSelected": "Tanlangan matnni o'qish"
+    },
+    "alerts": {
+      "selectText": "Iltimos, o'qish uchun matnni tanlang."
+    }
+  },
+  "serviceDetailPage": {
+    "backButton": "Orqaga qaytish",
+    "error": {
+      "fetchFailed": "Xizmat ma'lumotlarini yuklashda xatolik yuz berdi."
+    },
+    "tabs": {
+      "useService": "Xizmatdan foydalanish",
+      "info": "Batafsil ma'lumot",
+      "consultation": "AI Maslahatchi",
+      "integrations": "Integratsiyalar",
+      "faq": "Ko'p beriladigan savollar"
+    },
+    "toolNotAvailable": "Bu xizmat hozircha interaktiv vositalar bilan ta'minlanmagan.",
+    "serviceNotFound": "Xizmat topilmadi.",
+    "aiConsultantButton": "AI Maslahat olish",
+    "aiConsultant": {
+      "welcome": "{serviceName} xizmati bo'yicha sizning shaxsiy AI ekspertingizman. Marhamat, savollaringizni bering.",
+      "errorMessage": "Kechirasiz, sun'iy intellekt bilan bog'lanishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring.",
+      "responseErrorMessage": "Kechirasiz, javob olishda xatolik yuz berdi.",
+      "placeholder": "Xizmat bo'yicha savolingizni yozing...",
+      "systemInstruction": "Siz {serviceName} xizmati bo'yicha mutaxassis maslahatchisiz. Faqat bu xizmat haqida batafsil, aniq va foydali javoblar bering. Faqat o'zbek tilida javob bering. Agar savol bu xizmatga aloqador bo'lmasa, muloyimlik bilan foydalanuvchini xizmatga aloqador savollar berishga taklif qiling.",
+      "swot": {
+        "prompt1": "Kuchli tomonlarimni qanday aniqlasam bo'ladi?",
+        "prompt2": "Biznesimdagi tahdidlarga misollar keltiring.",
+        "prompt3": "SWOT tahlilidan keyin nima qilish kerak?"
+      },
+      "tax": {
+        "prompt1": "Mening aylanmam 50 mln so'm, qancha soliq to'layman?",
+        "prompt2": "Qoraqalpog'iston uchun soliq stavkasi qancha?",
+        "prompt3": "Elektron tijorat uchun imtiyoz bormi?"
+      },
+      "default": {
+        "prompt1": "Bu xizmat nima uchun kerak?",
+        "prompt2": "Asosiy afzalliklari nimada?",
+        "prompt3": "Qanday boshlasam bo'ladi?"
+      }
+    },
+    "info": {
+      "notAvailable": "Batafsil ma'lumot hozircha mavjud emas."
+    },
+    "consultation": {
+      "notAvailable": "Bu xizmat uchun AI maslahat hozircha mavjud emas."
+    },
+    "integrations": {
+      "notAvailable": "Hozircha integratsiyalar mavjud emas.",
+      "visitSite": "Saytga o'tish"
+    },
+    "faq": {
+      "notAvailable": "Hozircha savollar mavjud emas."
+    }
+  },
+  "biznesYordamchiPage": {
+    "title": "Biznes Yordamchi",
+    "description": "Sizning shaxsiy biznes yordamchingiz - biznesingizni boshlash, rivojlantirish va kengaytirishda yordam beruvchi sun'iy intellekt vositasi.",
+    "mainSections": {
+      "title": "Asosiy imkoniyatlar",
+      "language": {
+        "title": "Ko'p tilli qo'llab-quvvatlash",
+        "items": {
+          "uzbek": "O'zbek (lotin)",
+          "russian": "Rus",
+          "english": "Ingliz"
+        }
+      },
+      "businessType": {
+        "title": "Biznes turlari",
+        "items": {
+          "individual": "YaTT (Yakka tartibdagi tadbirkor)",
+          "llc": "MChJ (Mas'uliyati cheklangan jamiyat)",
+          "startup": "Startap loyiha"
+        }
+      },
+      "goal": {
+        "title": "Yo'nalishlar",
+        "items": {
+          "registration": "Ro'yxatdan o'tish",
+          "funding": "Moliyalashtirish",
+          "taxes": "Soliq masalalari",
+          "certification": "Sertifikatlash",
+          "management": "Boshqaruv",
+          "marketing": "Marketing"
+        }
+      }
+    },
+    "dialogue": {
+      "title": "Dialog strukturasi",
+      "example1": {
+        "title": "Soliq masalalari",
+        "userMessage": "Mening aylanmam 50 mln so'm. Qancha soliq to'lashim kerak?",
+        "botResponse1": "Sizning aylanmangizga qarab quyidagi soliqlar to'lanadi:",
+        "option1": "Aylanma solig'i",
+        "option2": "Daromad solig'i",
+        "botResponse2": "Aylanma solig'i: 1 mln so'm (2% stavka)"
+      },
+      "example2": {
+        "title": "Ro'yxatdan o'tish",
+        "userMessage": "Yangi MChJ ochmoqchiman. Qanday ro'yxatdan o'tish kerak?",
+        "botResponse1": "MChJni ro'yxatdan o'tkazish uchun quyidagi bosqichlarni amalga oshiring:",
+        "botResponse2": "1. Elektron ariza topshiring\n2. Hujjatlarni rasmiylashtiring\n3. STIR oling",
+        "yes": "Ha, yordam kerak",
+        "no": "Yo'q, rahmat"
+      }
+    },
+    "techStack": {
+      "title": "Texnik yechimlar",
+      "nlp": {
+        "title": "Tabiiy tilni qayta ishlash",
+        "description": "Foydalanuvchi so'rovlarini tushunish va aniq javob berish",
+        "tech": "GPT-model (o'zbek/rus)"
+      },
+      "faq": {
+        "title": "Ma'lumotlar ombori",
+        "description": "Eng ko'p beriladigan savollarga tezkor javoblar",
+        "tech": "PostgreSQL / Firebase"
+      },
+      "integrations": {
+        "title": "Tizim integratsiyalari",
+        "description": "Boshqa xizmatlar bilan birgalikda ishlash",
+        "tech": "API (REST / GraphQL)"
+      },
+      "training": {
+        "title": "Doimiy o'qitish",
+        "description": "Modelni yangi ma'lumotlar bilan yangilab turish",
+        "tech": "Machine Learning Pipeline"
+      }
+    },
+    "additionalModules": {
+      "title": "Qo'shimcha modullar",
+      "video": {
+        "title": "Video tushuntirishlar",
+        "example": "Soliq hisobotini to'ldirish bo'yicha video qo'llanma"
+      },
+      "documents": {
+        "title": "Hujjat shablonlari",
+        "example": "MChJ uchun asos hujjatlar to'plami"
+      },
+      "tax": {
+        "title": "Soliq kalkulyatorlari",
+        "example": "Aylanma solig'i hisoblagich"
+      },
+      "community": {
+        "title": "Jamiyat forumi",
+        "example": "Tajriba almashish maydoni"
+      }
+    },
+    "advantages": {
+      "title": "Afzalliklar",
+      "entrepreneurs": "Tadbirkorlar uchun 24/7 yordam",
+      "government": "Davlat xizmatlariga tezkor ulanish",
+      "transparency": "Shaffof va ishonchli axborot",
+      "reforms": "Davlat reformalaridan xabar topish",
+      "availability": "Istalgan qurilmada mavjud"
+    }
+    },
+  "appealsPage": {
+    "title": "Murojaatlar",
+    "description": "Agar sizda taklif, shikoyat yoki savolingiz bo'lsa, biz bilan bog'laning.",
+    "success": {
+      "title": "Murojaatingiz yuborildi!",
+      "description": "Murojaatingizni qabul qildik. Tez orada siz bilan bog'lanamiz.",
+      "newAppeal": "Yangi murojaat"
+    },
+    "form": {
+      "fullName": {
+        "label": "To'liq ismingiz"
+      },
+      "organization": {
+        "label": "Tashkilot nomi"
+      },
+      "stir": {
+        "label": "STIR"
+      },
+      "phone": {
+        "label": "Telefon raqamingiz"
+      },
+      "email": {
+        "label": "Elektron pochta"
+      },
+      "appealType": {
+        "label": "Murojaat turi",
+        "options": {
+          "suggestion": "Taklif",
+          "application": "Ariza",
+          "complaint": "Shikoyat"
+        }
+      },
+      "subject": {
+        "label": "Mavzu"
+      },
+      "message": {
+        "label": "Xabar"
+      },
+      "file": {
+        "label": "Fayl biriktirish",
+        "choose": "Fayl tanlang",
+        "drag": "yoki bu yerga tortib qo'ying",
+        "format": "PNG, JPG, PDF, DOC hajmi 10MB gacha",
+        "selected": "Tanlangan fayl"
+      },
+      "submit": "Yuborish",
+      "submitting": "Yuborilmoqda...",
+      "errors": {
+        "fullName": "Ismingizni kiriting",
+        "phone": "Telefon raqamingizni kiriting",
+        "subject": "Mavzuni kiriting",
+        "message": "Xabarni kiriting",
+        "stir": "STIR 9 ta raqamdan iborat bo'lishi kerak"
+      },
+      "submitError": "Murojaatni yuborishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring."
+    }
+  },
+  "adminPanel": {
+    "title": "Administrator Paneli",
+    "logout": "Chiqish",
+    "refresh": "Yangilash",
+    "searchPlaceholder": "Qidirish...",
+    "actions": "Harakatlar",
+    "edit": "Tahrirlash",
+    "delete": "O'chirish",
+    "cancel": "Bekor qilish",
+    "save": "Saqlash",
+    "addNew": "Yangi qo'shish",
+    "dashboard": {
+      "title": "Boshqaruv paneli",
+      "searchSite": "Saytda qidirish...",
+      "stats": {
+        "services": "Xizmatlar",
+        "news": "Yangiliklar",
+        "education": "Ta'lim resurslari",
+        "users": "Foydalanuvchilar",
+        "partners": "Hamkorlar",
+        "testimonials": "Fikrlar",
+        "appeals": "Murojaatlar",
+        "chatMessages": "Chat xabarlar"
+      }
+    },
+    "tabs": {
+      "dashboard": "Boshqaruv paneli",
+      "services": "Xizmatlar",
+      "news": "Yangiliklar",
+      "education": "Ta'lim resurslari",
+      "users": "Foydalanuvchilar",
+      "partners": "Hamkorlar",
+      "testimonials": "Fikrlar",
+      "appeals": "Murojaatlar",
+      "chat": "Chat xabarlar"
+    },
+    "tables": {
+      "services": {
+        "title": "Xizmatlar",
+        "columns": {
+          "name": "Nomi",
+          "category": "Kategoriya",
+          "description": "Tavsif"
+        }
+      },
+      "news": {
+        "title": "Yangiliklar",
+        "columns": {
+          "title": "Sarlavha",
+          "category": "Kategoriya",
+          "publishDate": "Chop etilgan sana",
+          "excerpt": "Qisqacha mazmuni"
+        }
+      },
+      "education": {
+        "title": "Ta'lim resurslari",
+        "columns": {
+          "name": "Nomi",
+          "description": "Tavsif"
+        }
+      },
+      "users": {
+        "title": "Foydalanuvchilar",
+        "columns": {
+          "fullName": "To'liq ismi",
+          "stir": "STIR",
+          "phone": "Telefon",
+          "organization": "Tashkilot nomi"
+        }
+      },
+      "partners": {
+        "title": "Hamkorlar",
+        "columns": {
+          "name": "Nomi",
+          "website": "Veb-sayt",
+          "description": "Tavsif"
+        }
+      },
+      "testimonials": {
+        "title": "Fikrlar",
+        "columns": {
+          "clientName": "Mijoz ismi",
+          "company": "Kompaniya",
+          "text": "Fikr matni",
+          "rating": "Reyting"
+        }
+      },
+      "appeals": {
+        "title": "Murojaatlar",
+        "columns": {
+          "name": "Ism",
+          "subject": "Mavzu",
+          "type": "Tur",
+          "message": "Xabar"
+        }
+      },
+      "chat": {
+        "title": "Chat xabarlar",
+        "columns": {
+          "sender": "Yuboruvchi",
+          "text": "Matn",
+          "date": "Sana"
+        }
+      }
+    },
+    "forms": {
+      "users": {
+        "title": "Foydalanuvchini tahrirlash",
+        "titleNew": "Yangi foydalanuvchi qo'shish",
+        "fields": {
+          "fullName": "To'liq ism",
+          "stir": "STIR",
+          "phone": "Telefon",
+          "organization": "Tashkilot nomi"
+        }
+      },
+      "partners": {
+        "title": "Hamkorni tahrirlash",
+        "titleNew": "Yangi hamkor qo'shish",
+        "fields": {
+          "name": "Nomi",
+          "website": "Veb-sayt URL",
+          "description": "Tavsif",
+          "logo": "Logo yuklash",
+          "selectedFile": "Tanlangan fayl"
+        }
+      },
+      "testimonials": {
+        "title": "Fikrni tahrirlash",
+        "titleNew": "Yangi fikr qo'shish",
+        "fields": {
+          "clientName": "Mijoz ismi",
+          "position": "Lavozimi",
+          "company": "Kompaniya nomi",
+          "text": "Fikr matni",
+          "rating": "Reyting (1-5)",
+          "avatar": "Avatar yuklash"
+        }
+      },
+      "appeals": {
+        "title": "Murojaatni tahrirlash",
+        "titleNew": "Yangi murojaat qo'shish",
+        "fields": {
+          "fullName": "To'liq ism",
+          "organization": "Tashkilot",
+          "stir": "STIR",
+          "phone": "Telefon",
+          "email": "Email",
+          "type": "Murojaat turi",
+          "subject": "Mavzu",
+          "message": "Xabar",
+          "file": "Fayl biriktirish"
+        },
+        "types": {
+          "suggestion": "Taklif",
+          "application": "Ariza",
+          "complaint": "Shikoyat"
+        }
+      },
+      "services": {
+        "title": "Xizmatni tahrirlash",
+        "titleNew": "Yangi xizmat qo'shish",
+        "fields": {
+          "title": "Sarlavha",
+          "description": "Tavsif",
+          "category": "Kategoriya",
+          "detailedInfo": "Batafsil ma'lumot",
+          "consultationAvailable": "Konsultatsiya mavjud",
+          "toolComponent": "Vosita komponenti"
+        }
+      },
+      "news": {
+        "title": "Yangilikni tahrirlash",
+        "titleNew": "Yangi yangilik qo'shish",
+        "fields": {
+          "title": "Sarlavha",
+          "category": "Kategoriya",
+          "publishDate": "Chop etilgan sana",
+          "images": "Rasmlar yuklash",
+          "selectedImages": "Tanlangan rasmlar:",
+          "totalImages": "Jami tanlangan rasmlar: {{count}} ta",
+          "excerpt": "Qisqacha mazmuni"
+        }
+      },
+      "education": {
+        "title": "Ta'lim resursini tahrirlash",
+        "titleNew": "Yangi ta'lim resursi qo'shish",
+        "fields": {
+          "title": "Sarlavha",
+          "description": "Tavsif"
+        }
+      }
+    }
+  }
+}

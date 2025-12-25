@@ -3,6 +3,7 @@ import { ChatMessage } from '../types';
 import { GoogleGenAI, Chat } from '@google/genai';
 import { RocketLaunchIcon } from '../constants';
 import ChatUI from './common/ChatUI';
+import { useTranslation } from '../utils/translation'; // Added import
 
 const PageSpinner: React.FC<{text: string}> = ({ text }) => (
     <div className="flex items-center justify-center text-center p-12" style={{minHeight: 'calc(100vh - 200px)'}}>
@@ -17,6 +18,7 @@ const PageSpinner: React.FC<{text: string}> = ({ text }) => (
 );
 
 const StartupMentorPage: React.FC = () => {
+    const { t } = useTranslation(); // Added translation hook
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [userInput, setUserInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -40,11 +42,11 @@ const StartupMentorPage: React.FC = () => {
                     Always provide actionable advice and ask clarifying questions to better understand the user's project.`,
                 },
             });
-            setMessages([{ id: 1, text: "Assalomu alaykum! Men Startap Ustoz, sizning shaxsiy startap mentoringizman. G'oyangizni O'zbekistondagi muvaffaqiyatli biznesga aylantirishga yordam beraman. Keling, loyihangiz haqida suhbatlashamiz!", sender: 'bot' }]);
+            setMessages([{ id: 1, text: t("startupMentor.welcomeMessage"), sender: 'bot' }]);
             setIsInitialized(true);
         } catch (error) {
             console.error("Gemini AI initialization failed:", error);
-            setMessages([{id: Date.now(), text: "Kechirasiz, mentor bilan bog'lanishda xatolik yuz berdi. Iltimos, sahifani yangilang.", sender: 'bot'}]);
+            setMessages([{id: Date.now(), text: t("startupMentor.errorMessage"), sender: 'bot'}]);
             setIsInitialized(true);
         }
     };
@@ -70,21 +72,21 @@ const StartupMentorPage: React.FC = () => {
             setMessages(prev => [...prev, botResponse]);
         } catch (error) {
             console.error("Error sending message to Gemini:", error);
-            setMessages(prev => [...prev, {id: Date.now() + 1, text: "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.", sender: 'bot'}]);
+            setMessages(prev => [...prev, {id: Date.now() + 1, text: t("startupMentor.responseErrorMessage"), sender: 'bot'}]);
         } finally {
             setIsLoading(false);
         }
     };
     
     if (!isInitialized) {
-        return <PageSpinner text="Startap Mentor yuklanmoqda..." />;
+        return <PageSpinner text={t("startupMentor.loading")} />;
     }
     
     const quickActionPrompts = [
-        "Mening g'oyamni qanday tekshirsam bo'ladi?",
-        "MVP nima degani?",
-        "Investorlarni qanday topish mumkin?",
-        "Startapim uchun jamoani qanday yig'ish kerak?"
+        t("startupMentor.prompts.ideaValidation"),
+        t("startupMentor.prompts.mvp"),
+        t("startupMentor.prompts.fundraising"),
+        t("startupMentor.prompts.teamBuilding")
     ];
 
     return (
@@ -93,10 +95,10 @@ const StartupMentorPage: React.FC = () => {
                 <div className="text-center max-w-3xl mx-auto mb-10">
                      <RocketLaunchIcon className="w-16 h-16 text-accent-gold mx-auto mb-4" />
                     <h2 className="text-5xl font-heading font-bold text-dark-gray">
-                        Startap Mentor
+                        {t("navigation.startupMentor")}
                     </h2>
                     <p className="text-xl text-medium-gray mt-4">
-                        G'oyadan global bozorga chiqquncha bo'lgan yo'lda sizning ishonchli maslahatchingiz.
+                        {t("startupMentor.description")}
                     </p>
                 </div>
 
@@ -107,7 +109,7 @@ const StartupMentorPage: React.FC = () => {
                         userInput={userInput}
                         onUserInput={setUserInput}
                         onSubmit={sendMessage}
-                        placeholder="Startapingiz haqida savol bering..."
+                        placeholder={t("startupMentor.placeholder")}
                         quickActionPrompts={quickActionPrompts}
                         showBotAvatar={true}
                         botAvatarText='SU'

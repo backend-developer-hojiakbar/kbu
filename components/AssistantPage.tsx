@@ -4,6 +4,7 @@ import { GoogleGenAI, Chat } from '@google/genai';
 import { SERVICES_DATA } from '../constants';
 import { SparklesIcon } from '../constants';
 import ChatUI from './common/ChatUI';
+import { useTranslation } from '../utils/translation'; // Added import
 
 const PageSpinner: React.FC<{text: string}> = ({ text }) => (
     <div className="flex items-center justify-center text-center p-12" style={{minHeight: 'calc(100vh - 200px)'}}>
@@ -22,6 +23,7 @@ interface AssistantPageProps {
 }
 
 const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
+    const { t } = useTranslation(); // Added translation hook
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [userInput, setUserInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
@@ -39,11 +41,11 @@ const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
                     systemInstruction: `You are a helpful and highly knowledgeable assistant for small business owners in Uzbekistan, named 'KBU Maslahatchi'. You work for the 'Kichik Biznes Uyushmasi' (Small Business Association). Your goal is to provide comprehensive, clear, and actionable advice. Answer ONLY in Uzbek. Your knowledge base includes general business practices in Uzbekistan (registration, taxes, legal) and specific information about services offered on the KBU HUB platform. Here is a summary of available services: ${allServicesInfo}. When a user asks a question, first check if it relates to one of these services. If it does, mention the relevant service and provide a helpful answer. For general questions, provide accurate information. Be polite, professional, and encouraging.`,
                 },
             });
-            setMessages([{ id: 1, text: "Assalomu alaykum! Men 'KBU Maslahatchi'man. Biznesingizga oid istalgan savolingizga javob berishga tayyorman.", sender: 'bot' }]);
+            setMessages([{ id: 1, text: t("assistant.welcomeMessage"), sender: 'bot' }]);
             setIsInitialized(true);
         } catch (error) {
             console.error("Gemini AI initialization failed:", error);
-            setMessages([{id: Date.now(), text: "Kechirasiz, sun'iy intellekt bilan bog'lanishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring.", sender: 'bot'}]);
+            setMessages([{id: Date.now(), text: t("assistant.errorMessage"), sender: 'bot'}]);
             setIsInitialized(true);
         }
     };
@@ -69,7 +71,7 @@ const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
             setMessages(prev => [...prev, botResponse]);
         } catch (error) {
             console.error("Error sending message to Gemini:", error);
-            setMessages(prev => [...prev, {id: Date.now() + 1, text: "Kechirasiz, javob olishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.", sender: 'bot'}]);
+            setMessages(prev => [...prev, {id: Date.now() + 1, text: t("assistant.responseErrorMessage"), sender: 'bot'}]);
         } finally {
             setIsLoading(false);
         }
@@ -83,13 +85,13 @@ const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
 
     
     if (!isInitialized) {
-        return <PageSpinner text="AI Yordamchi yuklanmoqda..." />;
+        return <PageSpinner text={t("assistant.loading")} />;
     }
     
     const quickActionPrompts = [
-        "YaTT va MChJ o'rtasida qanday farq bor?",
-        "Aylanma soliq haqida ma'lumot bering.",
-        "Biznes-reja tuzishda yordam bering.",
+        t("assistant.prompts.yttVsMchj"),
+        t("assistant.prompts.turnoverTax"),
+        t("assistant.prompts.businessPlan"),
     ];
 
     return (
@@ -98,10 +100,10 @@ const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
                 <div className="text-center max-w-3xl mx-auto mb-10">
                      <SparklesIcon className="w-16 h-16 text-accent-gold mx-auto mb-4" />
                     <h2 className="text-5xl font-heading font-bold text-dark-gray">
-                        AI Yordamchi
+                        {t("navigation.aiAssistant")}
                     </h2>
                     <p className="text-xl text-medium-gray mt-4">
-                        Biznesingizga oid savollaringiz bormi? Ro'yxatdan o'tish, soliqlar, marketing va boshqa mavzularda yordam beramiz.
+                        {t("assistant.description")}
                     </p>
                 </div>
 
@@ -112,7 +114,7 @@ const AssistantPage: React.FC<AssistantPageProps> = ({ initialQuery }) => {
                         userInput={userInput}
                         onUserInput={setUserInput}
                         onSubmit={sendMessage}
-                        placeholder="Savolingizni shu yerga yozing..."
+                        placeholder={t("assistant.placeholder")}
                         quickActionPrompts={quickActionPrompts}
                         showBotAvatar={true}
                     />

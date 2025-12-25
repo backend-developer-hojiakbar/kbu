@@ -1,0 +1,796 @@
+{
+  "language": "English",
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "news": "News",
+    "education": "Education",
+    "businessAssistant": "Business Assistant",
+    "appeals": "Appeals",
+    "membership": "Membership",
+    "about": "About Us",
+    "login": "Login",
+    "accessibility": "Accessibility",
+    "menu": "Menu",
+    "startupMentor": "Startup Mentor",
+    "aiAssistant": "AI Assistant"
+  },
+  "startupMentor": {
+    "description": "Your trusted advisor on the journey from idea to global market entry.",
+    "welcomeMessage": "Hello! I'm Startup Mentor, your personal startup advisor. I'll help you turn your idea into a successful business in Uzbekistan. Let's talk about your project!",
+    "errorMessage": "Sorry, there was an error connecting to the mentor. Please refresh the page.",
+    "responseErrorMessage": "Sorry, there was an error getting a response. Please try again.",
+    "loading": "Loading Startup Mentor...",
+    "placeholder": "Ask a question about your startup...",
+    "prompts": {
+      "ideaValidation": "How can I test my idea?",
+      "mvp": "What is an MVP?",
+      "fundraising": "How can I find investors?",
+      "teamBuilding": "How can I build a team for my startup?"
+    }
+  },
+  "homepage": {
+    "hero": {
+      "title": "Support for Small and Medium Businesses digital assistant",
+      "subtitle": "digital assistant",
+      "description": "We provide comprehensive assistance to small businesses throughout Uzbekistan",
+      "cta": "Get Started"
+    },
+    "search": {
+      "title": "Don't know where to start?..",
+      "subtitle": "Write your question - the AI assistant will recommend suitable services for you",
+      "placeholder": "For example: 'Business registration', 'Tax reporting', 'Getting a loan'...",
+      "label": "Enter a question or keyword",
+      "button": "Search"
+    },
+    "cta": {
+      "title": "Start developing your business today",
+      "subtitle": "Use all digital services designed for entrepreneurs in Uzbekistan through the KBU HUB platform"
+    },
+    "services": {
+      "title": "Our Services",
+      "subtitle": "Comprehensive solutions for all aspects of your business",
+      "viewAll": "View All Services"
+    },
+    "roadmap": {
+      "title": "Your Business Development Roadmap",
+      "subtitle": "Get acquainted with the services that will help you at every stage",
+      "steps": [
+        {
+          "title": "Registration",
+          "description": "Register your business online and obtain the necessary documents."
+        },
+        {
+          "title": "Tax Planning",
+          "description": "Choose an optimal tax scheme and get advice on financial planning."
+        },
+        {
+          "title": "Market Entry",
+          "description": "Attract customers, develop marketing and sales strategies."
+        },
+        {
+          "title": "Expansion",
+          "description": "Expand your business, build a team and attract investment."
+        }
+      ]
+    },
+    "news": {
+      "title": "Latest News",
+      "subtitle": "Stay updated with the latest developments in the small business sector"
+    },
+    "education": {
+      "title": "Educational Resources",
+      "subtitle": "Learn how to grow and develop your business with our educational materials",
+      "viewAll": "View All Resources"
+    },
+    "partners": {
+      "title": "Our Partners",
+      "subtitle": "Trusted partners who help us deliver quality services"
+    },
+    "testimonials": {
+      "title": "Customer Reviews",
+      "subtitle": "What our clients say about our services"
+    },
+    "testimonialsSection": {
+      "title": "Customer Reviews",
+      "subtitle": "Find out how entrepreneurs in Uzbekistan use our platform"
+    },
+    "successSummit": {
+      "title": "Take Your Business to the Success Summit",
+      "subtitle": "A strategic roadmap specially developed for entrepreneurs in Uzbekistan - to take your business to the next level.",
+      "cta": "Get detailed information",
+      "steps": [
+        {
+          "title": "Assessment and Diagnosis",
+          "description": "We analyze the current state of your business and identify strengths and weaknesses."
+        },
+        {
+          "title": "Strategic Planning",
+          "description": "We develop an individual development strategy that matches your goals."
+        },
+        {
+          "title": "Implementation and Monitoring",
+          "description": "We implement the planned measures and regularly monitor the results."
+        }
+      ]
+    }
+  },
+  "services": {
+    "title": "For Business",
+    "highlight": "Online Services",
+    "subtitle": "KBU HUB offers a wide range of digital services to make running a business easier. Carry out all processes in one place, quickly and conveniently.",
+    "searchPlaceholder": "Search services (e.g., 'tax', 'loan'...)",
+    "searchLabel": "Search services",
+    "filterByCategory": "Filter by category:",
+    "allCategories": "All Categories",
+    "categoriesTitle": "Categories",
+    "consultationAvailable": "Consultation Available",
+    "integrations": "Integrations",
+    "faq": "Frequently Asked Questions",
+    "noResultsTitle": "Nothing found",
+    "noResultsDescription": "No services matching your search criteria were found. Try changing the keyword or clearing the category filter."
+  },
+  "news": {
+    "title": "Latest News and Events",
+    "subtitle": "Stay informed about the latest changes in legislation, news in the small business sector, and upcoming events.",
+    "searchPlaceholder": "Search news...",
+    "noResults": "No news found matching your search.",
+    "readMore": "Read More"
+  },
+  "education": {
+    "title": "Educational Resources",
+    "subtitle": "Learn how to grow and develop your business with our educational materials",
+    "searchPlaceholder": "Search educational resources...",
+    "noResults": "No educational resources found matching your search."
+  },
+  "educationPage": {
+    "title": "Education",
+    "highlight": "resources",
+    "description": "Learn how to grow and develop your business with our educational materials",
+    "buttonText": "Learn more"
+  },
+  "appeals": {
+    "title": "Submit an Application",
+    "subtitle": "Have questions, suggestions, or complaints? Submit your application and we will contact you.",
+    "form": {
+      "fullName": "Full Name",
+      "organization": "Organization",
+      "tin": "Tax Identification Number (TIN)",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "appealType": "Type of Appeal",
+      "subject": "Subject",
+      "message": "Message",
+      "file": "Attach File",
+      "submit": "Submit Application",
+      "offer": "Offer",
+      "application": "Application",
+      "complaint": "Complaint"
+    }
+  },
+  "membership": {
+    "title": "Become a Member",
+    "subtitle": "Join our community of entrepreneurs and get access to exclusive benefits",
+    "benefits": {
+      "title": "Membership Benefits",
+      "items": [
+        "Access to all services at discounted rates",
+        "Priority consultation with experts",
+        "Participation in exclusive events and seminars",
+        "Networking opportunities with other members",
+        "Access to educational resources and training materials"
+      ]
+    },
+    "registration": {
+      "title": "Registration Form",
+      "fullName": "Full Name",
+      "organization": "Organization Name",
+      "tin": "Tax Identification Number (TIN)",
+      "phone": "Phone Number",
+      "email": "Email Address",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "register": "Register"
+    }
+  },
+  "membershipPage": {
+    "title": "Join the Association",
+    "description": "Join the community of entrepreneurs in Uzbekistan and open new opportunities for your business.",
+    "alreadyMember": {
+      "title": "You are already a member!",
+      "description": "This is your membership certificate. You can continue using the services."
+    },
+    "benefits": {
+      "title": "Membership Benefits",
+      "allServices": "Unlimited use of all 60+ services.",
+      "legalAdvice": "Free initial consultations from Association lawyers.",
+      "networking": "Joining the community of entrepreneurs and networking opportunities.",
+      "educationalMaterials": "Exclusive educational materials for business development."
+    },
+    "form": {
+      "title": "Online Registration",
+      "description": "To join, log in using your E-IMZO electronic digital signature key. Your data will be filled in automatically.",
+      "submit": "Join with E-IMZO",
+      "submitting": "Verifying..."
+    }
+  },
+  "about": {
+    "title": "About Us",
+    "mission": {
+      "title": "Our Mission",
+      "content": "To support the development of small and medium-sized businesses in Uzbekistan by providing comprehensive assistance and resources."
+    },
+    "vision": {
+      "title": "Our Vision",
+      "content": "To become the leading platform for business support in Central Asia, helping entrepreneurs achieve success and growth."
+    },
+    "team": {
+      "title": "Our Team",
+      "content": "We have a team of experienced professionals dedicated to supporting entrepreneurs and small business owners."
+    }
+  },
+  "aboutPage": {
+    "title": "About Us",
+    "description": "The Small Business Association (KBU) was established based on the Resolution No. 313 of the Cabinet of Ministers of the Republic of Uzbekistan dated May 29, 2024. The main goal of KBU is to support the development of small business entities, enhance their competitiveness, create new jobs, and contribute to the development of the national economy.",
+    "linkText": "KBU Charter",
+    "description2": "get acquainted.",
+    "mission": {
+      "tagline": "Our Mission",
+      "title": "Developing Small Business",
+      "description1": "As the Small Business Association, we engage in promoting the development of small business entities, enhancing their competitiveness, creating new jobs, and contributing to the development of the national economy.",
+      "description2": "We provide support to small business entities throughout Uzbekistan, protect their rights, and express their interests.",
+      "description3": "We develop cooperation among association members, exchange experiences, and enhance knowledge and skills.",
+      "imageAlt": "Small business development"
+    },
+    "values": {
+      "tagline": "Our Values",
+      "title": "Basic Principles of Support",
+      "support": {
+        "title": "Support",
+        "description": "Providing each small business entity with an individual approach and necessary resources."
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "Encouraging the use of modern technologies and digital transformation."
+      },
+      "transparency": {
+        "title": "Transparency",
+        "description": "Openness, accountability, and information sharing in all processes."
+      },
+      "community": {
+        "title": "Community",
+        "description": "Developing community among small business entities and creating networks."
+      }
+    },
+    "goals": {
+      "tagline": "Our Goals",
+      "title": "Development Directions",
+      "registration": "Business Registration",
+      "aiAssistant": "AI Assistant",
+      "financialSupport": "Financial Support",
+      "export": "Export Opportunities",
+      "accelerator": "Business Accelerators",
+      "taxReporting": "Tax Reporting"
+    }
+  },
+  "footer": {
+    "copyright": "© {year} Kichik Biznes Uyushmasi. All rights reserved.",
+    "quickLinks": "Quick Links",
+    "contactInfo": "Contact Information",
+    "address": "Tashkent, Yakkasaroy district, Sh.Rustaveli street, 8",
+    "phone": "+998 55 510 31 31",
+    "email": "kbu-2025@umail.uz",
+    "organizationName": "Kichik Biznes Uyushmasi",
+    "description": "A single, universal digital platform for small business representatives.",
+    "qrCodeDescription": "Quick access to social networks.",
+    "creator": "Creator",
+    "supporter": "Supporter"
+  },
+  "assistant": {
+    "description": "Do you have questions about your business? We help with registration, taxes, marketing and other topics.",
+    "welcomeMessage": "Hello! I'm the KBU Assistant. I'm ready to answer any of your business questions.",
+    "errorMessage": "Sorry, there was an error connecting to the artificial intelligence. Please try again later.",
+    "responseErrorMessage": "Sorry, there was an error getting a response. Please try again.",
+    "loading": "Loading AI Assistant...",
+    "placeholder": "Enter your question here...",
+    "prompts": {
+      "yttVsMchj": "What is the difference between IP and LLC?",
+      "turnoverTax": "Tell me about the turnover tax.",
+      "businessPlan": "Help me create a business plan."
+    }
+  },
+  "contactPage": {
+    "title": "Contact",
+    "highlight": "us",
+    "description": "Do you have questions, suggestions or cooperation inquiries? Contact us, we will be happy to help you.",
+    "info": {
+      "address": {
+        "title": "Our Address",
+        "value": "Tashkent city, Yakkasaroy district, Sh.Rustaveli street, 8"
+      },
+      "phone": {
+        "title": "Phone Number",
+        "value": "+998 55 510 31 31"
+      },
+      "email": {
+        "title": "Electronic Communication",
+        "umail": "Umail",
+        "umailValue": "kbu-2025@umail.uz",
+        "exat": "E-XAT",
+        "exatValue": "KBU25@exat.uz"
+      },
+      "details": {
+        "title": "Organization Details",
+        "tin": "TIN",
+        "tinValue": "555103131",
+        "edo": "EDO",
+        "edoValue": "Small Business Association"
+      }
+    },
+    "form": {
+      "title": "Send Inquiry",
+      "name": {
+        "label": "Full Name"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "message": {
+        "label": "Your Message"
+      },
+      "submit": "Send",
+      "success": {
+        "title": "Thank you!",
+        "description": "Your message has been sent successfully. We will contact you shortly."
+      },
+      "errors": {
+        "messageRequired": "Please enter your message."
+      }
+    }
+  },
+  "loginPage": {
+    "title": "Login",
+    "subtitle": "Login to KBU HUB platform",
+    "form": {
+      "username": {
+        "label": "Username",
+        "placeholder": "Username"
+      },
+      "password": {
+        "label": "Password",
+        "placeholder": "Password"
+      },
+      "submit": "Login"
+    },
+    "backToHome": "Return to Home",
+    "errors": {
+      "missingCredentials": "Please enter username and password",
+      "invalidCredentials": "Invalid username or password",
+      "loginFailed": "Login failed. Please try again later."
+    }
+  },
+  "accessibilityPanel": {
+    "title": "Accessibility Options",
+    "resetSettings": "Reset settings",
+    "highContrast": {
+      "label": "High contrast"
+    },
+    "fontSize": {
+      "label": "Font size",
+      "decrease": "Decrease font size",
+      "increase": "Increase font size"
+    },
+    "textToSpeech": {
+      "label": "Text to speech",
+      "readSelected": "Read selected text"
+    },
+    "alerts": {
+      "selectText": "Please select text to read."
+    }
+  },
+  "serviceDetailPage": {
+    "backButton": "Back",
+    "error": {
+      "fetchFailed": "An error occurred while loading service data."
+    },
+    "tabs": {
+      "useService": "Use Service",
+      "info": "Detailed Information",
+      "consultation": "AI Consultant",
+      "integrations": "Integrations",
+      "faq": "Frequently Asked Questions"
+    },
+    "toolNotAvailable": "This service is not yet equipped with interactive tools.",
+    "serviceNotFound": "Service not found.",
+    "aiConsultantButton": "Get AI Consultation",
+    "aiConsultant": {
+      "welcome": "I am your personal AI expert for the {serviceName} service. Please ask your questions.",
+      "errorMessage": "Sorry, there was an error connecting to the artificial intelligence. Please try again later.",
+      "responseErrorMessage": "Sorry, there was an error getting a response.",
+      "placeholder": "Ask your question about the service...",
+      "systemInstruction": "You are an expert consultant for the {serviceName} service. Provide detailed, accurate, and helpful responses specifically about this service. Answer ONLY in English. If a question is not related to this service, politely redirect the user to ask service-related questions.",
+      "swot": {
+        "prompt1": "How can I identify my strengths?",
+        "prompt2": "Give examples of threats to my business.",
+        "prompt3": "What to do after SWOT analysis?"
+      },
+      "tax": {
+        "prompt1": "My turnover is 50 million sums, how much tax should I pay?",
+        "prompt2": "What is the tax rate for Karakalpakstan?",
+        "prompt3": "Are there any benefits for e-commerce?"
+      },
+      "default": {
+        "prompt1": "Why is this service needed?",
+        "prompt2": "What are its main advantages?",
+        "prompt3": "How to get started?"
+      }
+    },
+    "info": {
+      "notAvailable": "Detailed information is not yet available."
+    },
+    "consultation": {
+      "notAvailable": "AI consultation for this service is not yet available."
+    },
+    "integrations": {
+      "notAvailable": "Integrations are not yet available.",
+      "visitSite": "Visit site"
+    },
+    "faq": {
+      "notAvailable": "Questions are not yet available."
+    }
+  },
+  "biznesYordamchiPage": {
+    "title": "Business Assistant",
+    "description": "Your personal business assistant - an artificial intelligence tool to help you start, develop and expand your business.",
+    "mainSections": {
+      "title": "Main Features",
+      "language": {
+        "title": "Multilingual Support",
+        "items": {
+          "uzbek": "Uzbek (Latin)",
+          "russian": "Russian",
+          "english": "English"
+        }
+      },
+      "businessType": {
+        "title": "Business Types",
+        "items": {
+          "individual": "IP (Individual Entrepreneur)",
+          "llc": "LLC (Limited Liability Company)",
+          "startup": "Startup Project"
+        }
+      },
+      "goal": {
+        "title": "Directions",
+        "items": {
+          "registration": "Registration",
+          "funding": "Funding",
+          "taxes": "Tax Issues",
+          "certification": "Certification",
+          "management": "Management",
+          "marketing": "Marketing"
+        }
+      }
+    },
+    "dialogue": {
+      "title": "Dialogue Structure",
+      "example1": {
+        "title": "Tax Issues",
+        "userMessage": "My turnover is 50 million sums. How much tax do I need to pay?",
+        "botResponse1": "Depending on your turnover, the following taxes are paid:",
+        "option1": "Turnover Tax",
+        "option2": "Income Tax",
+        "botResponse2": "Turnover Tax: 1 million sums (2% rate)"
+      },
+      "example2": {
+        "title": "Registration",
+        "userMessage": "I want to open a new LLC. How to register?",
+        "botResponse1": "To register an LLC, follow these steps:",
+        "botResponse2": "1. Submit an electronic application\n2. Process the documents\n3. Get TIN",
+        "yes": "Yes, I need help",
+        "no": "No, thanks"
+      }
+    },
+    "techStack": {
+      "title": "Technical Solutions",
+      "nlp": {
+        "title": "Natural Language Processing",
+        "description": "Understanding user queries and providing accurate answers",
+        "tech": "GPT model (Uzbek/Russian)"
+      },
+      "faq": {
+        "title": "Database",
+        "description": "Quick answers to frequently asked questions",
+        "tech": "PostgreSQL / Firebase"
+      },
+      "integrations": {
+        "title": "System Integrations",
+        "description": "Working together with other services",
+        "tech": "API (REST / GraphQL)"
+      },
+      "training": {
+        "title": "Continuous Training",
+        "description": "Continuously updating the model with new data",
+        "tech": "Machine Learning Pipeline"
+      }
+    },
+    "additionalModules": {
+      "title": "Additional Modules",
+      "video": {
+        "title": "Video Explanations",
+        "example": "Video guide on filling out tax reports"
+      },
+      "documents": {
+        "title": "Document Templates",
+        "example": "Basic document set for LLC"
+      },
+      "tax": {
+        "title": "Tax Calculators",
+        "example": "Turnover tax calculator"
+      },
+      "community": {
+        "title": "Community Forum",
+        "example": "Experience sharing platform"
+      }
+    },
+    "advantages": {
+      "title": "Advantages",
+      "entrepreneurs": "24/7 assistance for entrepreneurs",
+      "government": "Quick access to government services",
+      "transparency": "Transparent and reliable information",
+      "reforms": "Information on state reforms",
+      "availability": "Available on any device"
+    }
+    },
+  "appealsPage": {
+    "title": "Appeals",
+    "description": "If you have a suggestion, complaint or question, please contact us.",
+    "success": {
+      "title": "Your appeal has been sent!",
+      "description": "We have received your appeal. We will contact you shortly.",
+      "newAppeal": "New appeal"
+    },
+    "form": {
+      "fullName": {
+        "label": "Full name"
+      },
+      "organization": {
+        "label": "Organization name"
+      },
+      "stir": {
+        "label": "TIN"
+      },
+      "phone": {
+        "label": "Phone number"
+      },
+      "email": {
+        "label": "Email"
+      },
+      "appealType": {
+        "label": "Appeal type",
+        "options": {
+          "suggestion": "Suggestion",
+          "application": "Application",
+          "complaint": "Complaint"
+      }
+      },
+      "subject": {
+        "label": "Subject"
+      },
+      "message": {
+        "label": "Message"
+      },
+      "file": {
+        "label": "Attach file",
+        "choose": "Choose a file",
+        "drag": "or drag and drop here",
+        "format": "PNG, JPG, PDF, DOC up to 10MB",
+        "selected": "Selected file"
+      },
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "errors": {
+        "fullName": "Enter your name",
+        "phone": "Enter your phone number",
+        "subject": "Enter the subject",
+        "message": "Enter the message",
+        "stir": "TIN must consist of 9 digits"
+      },
+      "submitError": "An error occurred while submitting the appeal. Please try again later."
+    }
+  },
+  "adminPanel": {
+    "title": "Administrator Panel",
+    "logout": "Logout",
+    "refresh": "Refresh",
+    "searchPlaceholder": "Search...",
+    "actions": "Actions",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "save": "Save",
+    "addNew": "Add New",
+    "dashboard": {
+      "title": "Dashboard",
+      "searchSite": "Search site...",
+      "stats": {
+        "services": "Services",
+        "news": "News",
+        "education": "Educational Resources",
+        "users": "Users",
+        "partners": "Partners",
+        "testimonials": "Testimonials",
+        "appeals": "Appeals",
+        "chatMessages": "Chat Messages"
+      }
+    },
+    "tabs": {
+      "dashboard": "Dashboard",
+      "services": "Services",
+      "news": "News",
+      "education": "Educational Resources",
+      "users": "Users",
+      "partners": "Partners",
+      "testimonials": "Testimonials",
+      "appeals": "Appeals",
+      "chat": "Chat Messages"
+    },
+    "tables": {
+      "services": {
+        "title": "Services",
+        "columns": {
+          "name": "Name",
+          "category": "Category",
+          "description": "Description"
+        }
+      },
+      "news": {
+        "title": "News",
+        "columns": {
+          "title": "Title",
+          "category": "Category",
+          "publishDate": "Publish Date",
+          "excerpt": "Excerpt"
+        }
+      },
+      "education": {
+        "title": "Educational Resources",
+        "columns": {
+          "name": "Name",
+          "description": "Description"
+        }
+      },
+      "users": {
+        "title": "Users",
+        "columns": {
+          "fullName": "Full Name",
+          "stir": "TIN",
+          "phone": "Phone",
+          "organization": "Organization Name"
+        }
+      },
+      "partners": {
+        "title": "Partners",
+        "columns": {
+          "name": "Name",
+          "website": "Website",
+          "description": "Description"
+        }
+      },
+      "testimonials": {
+        "title": "Testimonials",
+        "columns": {
+          "clientName": "Client Name",
+          "company": "Company",
+          "text": "Testimonial Text",
+          "rating": "Rating"
+        }
+      },
+      "appeals": {
+        "title": "Appeals",
+        "columns": {
+          "name": "Name",
+          "subject": "Subject",
+          "type": "Type",
+          "message": "Message"
+        }
+      },
+      "chat": {
+        "title": "Chat Messages",
+        "columns": {
+          "sender": "Sender",
+          "text": "Text",
+          "date": "Date"
+        }
+      }
+    },
+    "forms": {
+      "users": {
+        "title": "Edit User",
+        "titleNew": "Add New User",
+        "fields": {
+          "fullName": "Full Name",
+          "stir": "TIN",
+          "phone": "Phone",
+          "organization": "Organization Name"
+        }
+      },
+      "partners": {
+        "title": "Edit Partner",
+        "titleNew": "Add New Partner",
+        "fields": {
+          "name": "Name",
+          "website": "Website URL",
+          "description": "Description",
+          "logo": "Upload Logo",
+          "selectedFile": "Selected file"
+        }
+      },
+      "testimonials": {
+        "title": "Edit Testimonial",
+        "titleNew": "Add New Testimonial",
+        "fields": {
+          "clientName": "Client Name",
+          "position": "Position",
+          "company": "Company Name",
+          "text": "Testimonial Text",
+          "rating": "Rating (1-5)",
+          "avatar": "Upload Avatar"
+        }
+      },
+      "appeals": {
+        "title": "Edit Appeal",
+        "titleNew": "Add New Appeal",
+        "fields": {
+          "fullName": "Full Name",
+          "organization": "Organization",
+          "stir": "TIN",
+          "phone": "Phone",
+          "email": "Email",
+          "type": "Appeal Type",
+          "subject": "Subject",
+          "message": "Message",
+          "file": "Attach File"
+        },
+        "types": {
+          "suggestion": "Suggestion",
+          "application": "Application",
+          "complaint": "Complaint"
+        }
+      },
+      "services": {
+        "title": "Edit Service",
+        "titleNew": "Add New Service",
+        "fields": {
+          "title": "Title",
+          "description": "Description",
+          "category": "Category",
+          "detailedInfo": "Detailed Information",
+          "consultationAvailable": "Consultation Available",
+          "toolComponent": "Tool Component"
+        }
+      },
+      "news": {
+        "title": "Edit News",
+        "titleNew": "Add New News",
+        "fields": {
+          "title": "Title",
+          "category": "Category",
+          "publishDate": "Publish Date",
+          "images": "Upload Images",
+          "selectedImages": "Selected images:",
+          "totalImages": "Total selected images: {{count}} pcs",
+          "excerpt": "Excerpt"
+        }
+      },
+      "education": {
+        "title": "Edit Educational Resource",
+        "titleNew": "Add New Educational Resource",
+        "fields": {
+          "title": "Title",
+          "description": "Description"
+        }
+      }
+    }
+  }
+}

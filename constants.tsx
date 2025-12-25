@@ -328,14 +328,14 @@ export const NEWS_DATA = [
 
 // Navigation Links
 export const NavLinks = [
-  { name: "Bosh sahifa", href: "#" },
-  { name: "Xizmatlar", href: "#" },
-  { name: "Biz haqimizda", href: "#" },
-  { name: "Ta'lim", href: "#" },
-  { name: "Biznes Yordamchi", href: "#" },
-  { name: "Startap Mentor", href: "#" },
-  { name: "AI Yordamchi", href: "#" },
-  { name: "Murojaatlar", href: "#" },
+  { name: "home", href: "#" },
+  { name: "services", href: "#" },
+  { name: "about", href: "#" },
+  { name: "education", href: "#" },
+  { name: "businessAssistant", href: "#" },
+  { name: "startupMentor", href: "#" },
+  { name: "aiAssistant", href: "#" },
+  { name: "appeals", href: "#" },
 ];
 
 // Strategy Goals Data

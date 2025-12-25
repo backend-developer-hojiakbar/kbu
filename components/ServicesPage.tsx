@@ -5,6 +5,7 @@ import { Service, ServiceCategory } from '../types';
 
 // Import API functions
 import { fetchServices, searchServices, fetchServicesByCategory } from '../services/api';
+import { useTranslation } from '../utils/translation'; // Added import
 
 interface ServicesPageProps {
   onServiceSelect: (service: Service) => void;
@@ -34,6 +35,7 @@ const DefaultIcon: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 const ServicesPage: React.FC<ServicesPageProps> = ({ onServiceSelect }) => {
+  const { t } = useTranslation(); // Added translation hook
   const [selectedCategory, setSelectedCategory] = useState<string>('Barchasi');
   const [searchQuery, setSearchQuery] = useState('');
   // Add state for services and loading
@@ -128,10 +130,10 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onServiceSelect }) => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-4xl md:text-5xl font-heading font-bold text-dark-gray mb-4">
-            Biznes uchun <span className="text-primary-green">Onlayn Xizmatlar</span>
+            {t("services.title")} <span className="text-primary-green">{t("services.highlight")}</span>
           </h2>
           <p className="text-xl text-medium-gray mb-16">
-            KBU HUB biznes yuritishni osonlashtirish uchun keng ko'lamli raqamli xizmatlarni taklif etadi. Barcha jarayonlarni bir joyda, tez va qulay amalga oshiring.
+            {t("services.subtitle")}
           </p>
         </div>
 
@@ -139,7 +141,7 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onServiceSelect }) => {
           {/* Sticky Sidebar for Categories on Desktop */}
           <aside className="md:w-72 flex-shrink-0">
             <div className="md:sticky md:top-28">
-              <h3 className="text-2xl font-heading font-bold text-dark-gray mb-4 hidden md:block">Kategoriyalar</h3>
+              <h3 className="text-2xl font-heading font-bold text-dark-gray mb-4 hidden md:block">{t("services.categoriesTitle")}</h3>
               <div className="p-2 bg-white/40 rounded-2xl">
                 <CategoriesList />
               </div>
@@ -154,11 +156,11 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onServiceSelect }) => {
               </div>
               <input
                 type="search"
-                placeholder="Xizmatlarni qidirish (masalan, 'soliq', 'kredit'...)"
+                placeholder={t("services.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-16 pr-6 py-4 bg-white/80 backdrop-blur-sm text-dark-gray border-2 border-white/40 rounded-full shadow-lg focus:outline-none focus:ring-2 focus:ring-primary-green text-xl placeholder-gray-500 transition-colors"
-                aria-label="Xizmatlarni qidirish"
+                aria-label={t("services.searchLabel")}
               />
             </div>
             
@@ -185,8 +187,8 @@ const ServicesPage: React.FC<ServicesPageProps> = ({ onServiceSelect }) => {
               </div>
             ) : (
               <Card className="text-center py-20 text-medium-gray">
-                <h3 className="text-2xl font-bold font-heading text-dark-gray mb-2">Hech narsa topilmadi</h3>
-                <p>Qidiruv mezonlaringizga mos xizmatlar topilmadi. Kalit so'zni o'zgartirib ko'ring yoki kategoriya filtrini tozalang.</p>
+                <h3 className="text-2xl font-bold font-heading text-dark-gray mb-2">{t("services.noResultsTitle")}</h3>
+                <p>{t("services.noResultsDescription")}</p>
               </Card>
             )}
           </main>

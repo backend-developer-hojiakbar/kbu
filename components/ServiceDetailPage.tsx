@@ -18,6 +18,7 @@ import DocumentConstructorTool from './tools/DocumentConstructorTool';
 import FinancialSupportFinder from './tools/FinancialSupportFinder';
 import LegalAdvicePlatform from './tools/LegalAdvicePlatform';
 import ChatUI from './common/ChatUI';
+import { useTranslation } from '../utils/translation'; // Added import
 
 // Import API function
 import { fetchServiceById } from '../services/api';
@@ -38,24 +39,38 @@ interface ServiceDetailPageProps {
 const InformationCircleIcon: React.FC<{className?: string}> = ({ className }) => ( <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fillRule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 01.67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 11-.671-1.34l.041-.022zM12 9a.75.75 0 100-1.5.75.75 0 000 1.5z" clipRule="evenodd" /></svg> );
 
 const AIConsultant: React.FC<{ service: Service }> = ({ service }) => {
+    const { t } = useTranslation(); // Added translation hook
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [userInput, setUserInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const chatRef = useRef<Chat | null>(null);
 
     const getInitialMessageAndPrompts = () => {
-        let text = `Assalomu alaykum! Men "${service.title}" xizmati bo'yicha sizning shaxsiy AI ekspertingizman. Marhamat, savollaringizni bering.`;
+        // Since our translation function doesn't support interpolation, we'll use the service name directly
+        let text = t("serviceDetailPage.aiConsultant.welcome").replace('{serviceName}', service.title);
         let prompts: string[] = [];
 
         switch (service.toolComponent) {
             case 'SwotAnalysisTool':
-                prompts = ["Kuchli tomonlarimni qanday aniqlasam bo'ladi?", "Biznesimdagi tahdidlarga misollar keltiring.", "SWOT tahlilidan keyin nima qilish kerak?"];
+                prompts = [
+                    t("serviceDetailPage.aiConsultant.swot.prompt1"),
+                    t("serviceDetailPage.aiConsultant.swot.prompt2"),
+                    t("serviceDetailPage.aiConsultant.swot.prompt3")
+                ];
                 break;
             case 'TaxCalculatorTool':
-                prompts = ["Mening aylanmam 50 mln so'm, qancha soliq to'layman?", "Qoraqalpog'iston uchun soliq stavkasi qancha?", "Elektron tijorat uchun imtiyoz bormi?"];
+                prompts = [
+                    t("serviceDetailPage.aiConsultant.tax.prompt1"),
+                    t("serviceDetailPage.aiConsultant.tax.prompt2"),
+                    t("serviceDetailPage.aiConsultant.tax.prompt3")
+                ];
                 break;
             default:
-                prompts = ["Bu xizmat nima uchun kerak?", "Asosiy afzalliklari nimada?", "Qanday boshlasam bo'ladi?"];
+                prompts = [
+                    t("serviceDetailPage.aiConsultant.default.prompt1"),
+                    t("serviceDetailPage.aiConsultant.default.prompt2"),
+                    t("serviceDetailPage.aiConsultant.default.prompt3")
+                ];
         }
 
         return { text, prompts };
@@ -70,14 +85,14 @@ const AIConsultant: React.FC<{ service: Service }> = ({ service }) => {
                 chatRef.current = ai.chats.create({
                     model: 'gemini-2.5-flash',
                     config: {
-                        systemInstruction: `You are an expert consultant for the service "${service.title}". Provide detailed, accurate, and helpful responses specifically about this service. Answer ONLY in Uzbek. If a question is not related to this service, politely redirect the user to ask service-related questions.`
+                        systemInstruction: t("serviceDetailPage.aiConsultant.systemInstruction").replace('{serviceName}', service.title)
                     }
                 });
                 
                 setMessages([{ id: 1, text: initialText, sender: 'bot' }]);
             } catch (error) {
                 console.error("Gemini AI initialization failed:", error);
-                setMessages([{id: Date.now(), text: "Kechirasiz, sun'iy intellekt bilan bog'lanishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko'ring.", sender: 'bot'}]);
+                setMessages([{id: Date.now(), text: t("serviceDetailPage.aiConsultant.errorMessage"), sender: 'bot'}]);
             }
         };
 
@@ -99,7 +114,7 @@ const AIConsultant: React.FC<{ service: Service }> = ({ service }) => {
             setMessages(prev => [...prev, botResponse]);
         } catch (error) {
             console.error("Error sending message to Gemini:", error);
-            setMessages(prev => [...prev, {id: Date.now() + 1, text: "Kechirasiz, javob olishda xatolik yuz berdi.", sender: 'bot'}]);
+            setMessages(prev => [...prev, {id: Date.now() + 1, text: t("serviceDetailPage.aiConsultant.responseErrorMessage"), sender: 'bot'}]);
         } finally {
             setIsLoading(false);
         }
@@ -113,7 +128,7 @@ const AIConsultant: React.FC<{ service: Service }> = ({ service }) => {
                 userInput={userInput}
                 onUserInput={setUserInput}
                 onSubmit={sendMessage}
-                placeholder="Xizmat bo'yicha savolingizni yozing..."
+                placeholder={t("serviceDetailPage.aiConsultant.placeholder")}
                 quickActionPrompts={quickPrompts}
                 showBotAvatar={true}
             />
@@ -122,7 +137,7 @@ const AIConsultant: React.FC<{ service: Service }> = ({ service }) => {
 };
 
 const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack }) => {
-    
+    const { t } = useTranslation(); // Added translation hook
     const [activeTab, setActiveTab] = useState<TabId>('use-service');
     // Add state for service and loading
     const [service, setService] = useState<Service | null>(null);
@@ -139,7 +154,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                 setError(null);
             } catch (err) {
                 console.error('Failed to fetch service:', err);
-                setError('Xizmat ma\'lumotlarini yuklashda xatolik yuz berdi.');
+                setError(t("serviceDetailPage.error.fetchFailed"));
             } finally {
                 setLoading(false);
             }
@@ -153,11 +168,11 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
     }, [service]);
 
     const TABS: ServiceTab[] = [
-        { id: 'use-service', label: 'Xizmatdan foydalanish', icon: WrenchScrewdriverIcon },
-        { id: 'info', label: 'Batafsil ma\'lumot', icon: InformationCircleIcon },
-        { id: 'consultation', label: 'AI Maslahatchi', icon: ChatBubbleLeftRightIcon },
-        { id: 'integrations', label: 'Integratsiyalar', icon: LinkIcon },
-        { id: 'faq', label: 'Ko\'p beriladigan savollar', icon: PresentationChartBarIcon },
+        { id: 'use-service', label: t("serviceDetailPage.tabs.useService"), icon: WrenchScrewdriverIcon },
+        { id: 'info', label: t("serviceDetailPage.tabs.info"), icon: InformationCircleIcon },
+        { id: 'consultation', label: t("serviceDetailPage.tabs.consultation"), icon: ChatBubbleLeftRightIcon },
+        { id: 'integrations', label: t("serviceDetailPage.tabs.integrations"), icon: LinkIcon },
+        { id: 'faq', label: t("serviceDetailPage.tabs.faq"), icon: PresentationChartBarIcon },
     ];
     
     const renderTool = () => {
@@ -178,7 +193,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
             case 'AiMarketingIdeasTool': return <AiMarketingIdeasTool />;
             default: return (
                 <div className="text-center py-12">
-                    <p className="text-medium-gray">Bu xizmat hozircha interaktiv vositalar bilan ta'minlanmagan.</p>
+                    <p className="text-medium-gray">{t("serviceDetailPage.toolNotAvailable")}</p>
                 </div>
             );
         }
@@ -197,7 +212,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
             <div className="text-center py-12">
                 <p className="text-red-500 mb-4">{error}</p>
                 <Button onClick={onBack} className="bg-primary-green hover:bg-emerald-700 text-white">
-                    Orqaga qaytish
+                    {t("serviceDetailPage.backButton")}
                 </Button>
             </div>
         );
@@ -206,9 +221,9 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
     if (!service) {
         return (
             <div className="text-center py-12">
-                <p className="text-medium-gray">Xizmat topilmadi.</p>
+                <p className="text-medium-gray">{t("serviceDetailPage.serviceNotFound")}</p>
                 <Button onClick={onBack} className="bg-primary-green hover:bg-emerald-700 text-white mt-4">
-                    Orqaga qaytish
+                    {t("serviceDetailPage.backButton")}
                 </Button>
             </div>
         );
@@ -223,7 +238,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
                 </svg>
-                Orqaga qaytish
+                {t("serviceDetailPage.backButton")}
             </Button>
 
             <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
@@ -247,7 +262,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                                 className="bg-accent-gold hover:bg-amber-600 text-dark-gray font-bold py-3 px-6 rounded-xl flex items-center gap-2 whitespace-nowrap"
                             >
                                 <SparklesIcon className="w-5 h-5" />
-                                AI Maslahat olish
+                                {t("serviceDetailPage.aiConsultantButton")}
                             </Button>
                         )}
                     </div>
@@ -282,30 +297,30 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                 <div className="p-8 min-h-[500px]">
                     {activeTab === 'use-service' && (
                         <div>
-                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">Xizmatdan foydalanish</h2>
+                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">{t("serviceDetailPage.tabs.useService")}</h2>
                             {renderTool()}
                         </div>
                     )}
 
                     {activeTab === 'info' && (
                         <div>
-                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">Batafsil ma'lumot</h2>
+                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">{t("serviceDetailPage.tabs.info")}</h2>
                             {service.detailedInfoContent ? (
                                 <SimpleMarkdown markdown={service.detailedInfoContent} />
                             ) : (
-                                <p className="text-medium-gray">Batafsil ma'lumot hozircha mavjud emas.</p>
+                                <p className="text-medium-gray">{t("serviceDetailPage.info.notAvailable")}</p>
                             )}
                         </div>
                     )}
 
                     {activeTab === 'consultation' && (
                         <div>
-                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">AI Maslahatchi</h2>
+                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">{t("serviceDetailPage.tabs.consultation")}</h2>
                             {service.consultationAvailable ? (
                                 <AIConsultant service={service} />
                             ) : (
                                 <div className="text-center py-12">
-                                    <p className="text-medium-gray">Bu xizmat uchun AI maslahat hozircha mavjud emas.</p>
+                                    <p className="text-medium-gray">{t("serviceDetailPage.consultation.notAvailable")}</p>
                                 </div>
                             )}
                         </div>
@@ -313,7 +328,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
 
                     {activeTab === 'integrations' && (
                         <div>
-                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">Integratsiyalar</h2>
+                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">{t("serviceDetailPage.tabs.integrations")}</h2>
                             {service.integrations && service.integrations.length > 0 ? (
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                     {service.integrations.map((integration, index) => (
@@ -331,7 +346,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                                                         rel="noopener noreferrer"
                                                         className="text-primary-green hover:text-emerald-700 font-semibold flex items-center gap-1"
                                                     >
-                                                        Saytga o'tish
+                                                        {t("serviceDetailPage.integrations.visitSite")}
                                                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                                                             <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" />
                                                             <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" />
@@ -344,7 +359,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                                 </div>
                             ) : (
                                 <div className="text-center py-12">
-                                    <p className="text-medium-gray">Hozircha integratsiyalar mavjud emas.</p>
+                                    <p className="text-medium-gray">{t("serviceDetailPage.integrations.notAvailable")}</p>
                                 </div>
                             )}
                         </div>
@@ -352,7 +367,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
 
                     {activeTab === 'faq' && (
                         <div>
-                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">Ko'p beriladigan savollar</h2>
+                            <h2 className="text-2xl font-heading font-bold text-dark-gray mb-6">{t("serviceDetailPage.tabs.faq")}</h2>
                             {service.faqs && service.faqs.length > 0 ? (
                                 <div className="space-y-6">
                                     {service.faqs.map((faq, index) => (
@@ -364,7 +379,7 @@ const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId, onBack
                                 </div>
                             ) : (
                                 <div className="text-center py-12">
-                                    <p className="text-medium-gray">Hozircha savollar mavjud emas.</p>
+                                    <p className="text-medium-gray">{t("serviceDetailPage.faq.notAvailable")}</p>
                                 </div>
                             )}
                         </div>

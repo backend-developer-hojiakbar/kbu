@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import Button from './common/Button';
 import { Page } from '../types';
 import { NavLinks, Bars3Icon, XMarkIcon, UniversalAccessIcon } from '../constants';
+import LanguageSelector from './LanguageSelector';
+import { useTranslation } from '../utils/translation'; // Added import
+
+// Create a mapping between navigation link names and Page enum values
+const navigationMap: Record<string, Page> = {
+  home: Page.Home,
+  services: Page.Services,
+  about: Page.About,
+  education: Page.Education,
+  businessAssistant: Page.BiznesYordamchi,
+  startupMentor: Page.StartupMentor,
+  aiAssistant: Page.Assistant,
+  appeals: Page.Appeals,
+};
 
 interface HeaderProps {
   activePage: Page;
@@ -16,6 +30,7 @@ const KichikBiznesUyushmasiLogo: React.FC<{ className?: string }> = ({ className
 
 
 const Header: React.FC<HeaderProps> = ({ activePage, navigateTo, isLoggedIn, toggleAccessPanel }) => {
+    const { t } = useTranslation(); // Added translation hook
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const handleNavClick = (page: Page) => {
@@ -51,26 +66,30 @@ const Header: React.FC<HeaderProps> = ({ activePage, navigateTo, isLoggedIn, tog
                     
                     {/* Desktop Nav */}
                     <nav className="hidden lg:flex items-center space-x-1 bg-gray-500/10 backdrop-blur-sm rounded-full p-1.5 border border-white/30 shadow-inner">
-                        {NavLinks.map((link) => (
+                        {NavLinks.map((link, index) => (
                         <a
-                            key={link.name}
+                            key={index}
                             href={link.href}
                             onClick={(e) => {
                                 e.preventDefault();
-                                handleNavClick(link.name as Page);
+                                const page = navigationMap[link.name];
+                                if (page) {
+                                    handleNavClick(page);
+                                }
                             }}
-                            className={getLinkClasses(link.name as Page)}
+                            className={getLinkClasses(navigationMap[link.name])}
                         >
-                            {link.name}
+                            {t(`navigation.${link.name}`)}
                         </a>
                         ))}
                          {/* Separator */}
                         <div className="h-5 w-px bg-gray-300/60 mx-2"></div>
-                        <button onClick={toggleAccessPanel} title="Maxsus imkoniyatlar" className="p-2 rounded-full text-medium-gray hover:bg-white/60 hover:text-dark-gray transition-colors">
+                        <button onClick={toggleAccessPanel} title={t('navigation.accessibility')} className="p-2 rounded-full text-medium-gray hover:bg-white/60 hover:text-dark-gray transition-colors">
                             <UniversalAccessIcon className="w-5 h-5" />
                         </button>
-                                                <button onClick={() => handleNavClick(Page.Login)} className="font-heading font-semibold text-sm px-4 py-2 rounded-full text-medium-gray hover:bg-white/60 hover:text-dark-gray">Kirish</button>
-                        <Button variant="primary" size="sm" onClick={() => handleNavClick(Page.Membership)} className="shadow-md text-sm px-5 py-2">A'zo bo'lish</Button>
+                        <LanguageSelector />
+                        <button onClick={() => handleNavClick(Page.Login)} className="font-heading font-semibold text-sm px-4 py-2 rounded-full text-medium-gray hover:bg-white/60 hover:text-dark-gray">{t('navigation.login')}</button>
+                        <Button variant="primary" size="sm" onClick={() => handleNavClick(Page.Membership)} className="shadow-md text-sm px-5 py-2">{t('navigation.membership')}</Button>
                     </nav>
 
                     {/* Mobile Menu Button */}
@@ -100,7 +119,7 @@ const Header: React.FC<HeaderProps> = ({ activePage, navigateTo, isLoggedIn, tog
                 <div className={`absolute top-0 right-0 h-full w-4/5 max-w-sm bg-white/90 backdrop-blur-xl shadow-2xl transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                     <div className="p-6 flex flex-col h-full">
                         <div className="flex justify-between items-center mb-10">
-                            <h2 className="font-heading font-bold text-xl text-dark-gray">Menyu</h2>
+                            <h2 className="font-heading font-bold text-xl text-dark-gray">{t('navigation.menu')}</h2>
                             <button 
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="p-2 rounded-md text-medium-gray hover:bg-gray-200"
@@ -111,17 +130,20 @@ const Header: React.FC<HeaderProps> = ({ activePage, navigateTo, isLoggedIn, tog
                         </div>
 
                         <nav className="flex flex-col space-y-4">
-                            {NavLinks.map((link) => (
+                            {NavLinks.map((link, index) => (
                                 <a
-                                    key={link.name}
+                                    key={index}
                                     href={link.href}
                                     onClick={(e) => {
                                         e.preventDefault();
-                                        handleNavClick(link.name as Page);
+                                        const page = navigationMap[link.name];
+                                        if (page) {
+                                            handleNavClick(page);
+                                        }
                                     }}
-                                    className={getMobileLinkClasses(link.name as Page)}
+                                    className={getMobileLinkClasses(navigationMap[link.name])}
                                 >
-                                    {link.name}
+                                    {t(`navigation.${link.name}`)}
                                 </a>
                             ))}
                         </nav>
@@ -132,10 +154,13 @@ const Header: React.FC<HeaderProps> = ({ activePage, navigateTo, isLoggedIn, tog
                                 className="font-heading font-semibold text-lg p-4 rounded-xl block text-center w-full text-medium-gray hover:bg-gray-100 flex items-center justify-center gap-2"
                             >
                                 <UniversalAccessIcon className="w-6 h-6"/>
-                                Maxsus imkoniyatlar
+                                {t('navigation.accessibility')}
                             </button>
-                            <Button variant="outline" size="md" className="w-full" onClick={(e) => { e.preventDefault(); alert('Kirish funksiyasi hali mavjud emas.'); }}>Kirish</Button>
-                            <Button variant="primary" size="md" className="w-full" onClick={() => handleNavClick(Page.Membership)}>A'zo bo'lish</Button>
+                            <div className="flex justify-center">
+                                <LanguageSelector />
+                            </div>
+                            <Button variant="outline" size="md" className="w-full" onClick={(e) => { e.preventDefault(); alert('Kirish funksiyasi hali mavjud emas.'); }}>{t('navigation.login')}</Button>
+                            <Button variant="primary" size="md" className="w-full" onClick={() => handleNavClick(Page.Membership)}>{t('navigation.membership')}</Button>
                         </div>
                     </div>
                 </div>

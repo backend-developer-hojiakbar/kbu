@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Page } from '../types';
 import Button from './common/Button';
+import { useTranslation } from '../utils/translation'; // Added import
 
 interface LoginPageProps {
   navigateTo: (page: Page) => void;
@@ -8,6 +9,7 @@ interface LoginPageProps {
 }
 
 const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => {
+  const { t } = useTranslation(); // Added translation hook
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -17,7 +19,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
     
     // Simple validation
     if (!username || !password) {
-      setError('Iltimos, foydalanuvchi nomi va parolni kiriting');
+      setError(t("loginPage.errors.missingCredentials"));
       return;
     }
 
@@ -35,10 +37,10 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
         console.log('Regular user login, navigating to home page');
         onLoginSuccess(false);
       } else {
-        setError('Noto\'g\'ri foydalanuvchi nomi yoki parol');
+        setError(t("loginPage.errors.invalidCredentials"));
       }
     } catch (err) {
-      setError('Kirishda xatolik yuz berdi. Iltimos, keyinroq qayta urinib ko\'ring.');
+      setError(t("loginPage.errors.loginFailed"));
     }
   };
 
@@ -46,8 +48,8 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
     <div className="min-h-screen bg-gradient-to-br from-primary-green to-emerald-700 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden">
         <div className="bg-primary-green p-6 text-center">
-          <h1 className="text-2xl font-bold text-white">Tizimga kirish</h1>
-          <p className="text-green-100 mt-2">KBU HUB platformasiga kirish</p>
+          <h1 className="text-2xl font-bold text-white">{t("loginPage.title")}</h1>
+          <p className="text-green-100 mt-2">{t("loginPage.subtitle")}</p>
         </div>
         
         <form onSubmit={handleSubmit} className="p-6">
@@ -59,7 +61,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
           
           <div className="mb-4">
             <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1">
-              Foydalanuvchi nomi
+              {t("loginPage.form.username.label")}
             </label>
             <input
               id="username"
@@ -67,13 +69,13 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green focus:border-primary-green outline-none transition"
-              placeholder="Foydalanuvchi nomi"
+              placeholder={t("loginPage.form.username.placeholder")}
             />
           </div>
           
           <div className="mb-6">
             <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
-              Parol
+              {t("loginPage.form.password.label")}
             </label>
             <input
               id="password"
@@ -81,7 +83,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-green focus:border-primary-green outline-none transition"
-              placeholder="Parol"
+              placeholder={t("loginPage.form.password.placeholder")}
             />
           </div>
           
@@ -90,7 +92,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
             variant="primary"
             className="w-full py-3"
           >
-            Kirish
+            {t("loginPage.form.submit")}
           </Button>
           
           <div className="mt-4 text-center">
@@ -99,7 +101,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ navigateTo, onLoginSuccess }) => 
               onClick={() => navigateTo(Page.Home)}
               className="text-sm text-primary-green hover:underline"
             >
-              Bosh sahifaga qaytish
+              {t("loginPage.backToHome")}
             </button>
           </div>
         </form>

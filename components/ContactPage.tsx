@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Button from './common/Button';
 import Card from './common/Card';
+import { useTranslation } from '../utils/translation'; // Added import
 
 const PhoneIcon: React.FC<{className?: string}> = ({ className }) => (
     <svg className={className} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -30,6 +31,7 @@ const ClipboardDocumentCheckIcon: React.FC<{className?: string}> = ({ className 
 
 
 const ContactPage: React.FC = () => {
+    const { t } = useTranslation(); // Added translation hook
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [error, setError] = useState('');
     const [formSubmitted, setFormSubmitted] = useState(false);
@@ -45,7 +47,7 @@ const ContactPage: React.FC = () => {
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!formData.message.trim()) {
-            setError("Iltimos, xabaringizni kiriting.");
+            setError(t("contactPage.form.errors.messageRequired"));
             return;
         }
         setError('');
@@ -57,10 +59,10 @@ const ContactPage: React.FC = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-heading font-bold text-dark-gray mb-4">
-            Biz bilan <span className="text-primary-green">bog'laning</span>
+            {t("contactPage.title")} <span className="text-primary-green">{t("contactPage.highlight")}</span>
           </h2>
           <p className="text-lg text-medium-gray mb-12">
-            Savollaringiz, takliflaringiz yoki hamkorlik bo'yicha murojaatlaringiz bormi? Biz bilan bog'laning, biz sizga yordam berishdan mamnunmiz.
+            {t("contactPage.description")}
           </p>
         </div>
 
@@ -72,8 +74,8 @@ const ContactPage: React.FC = () => {
                     <MapPinIcon className="w-8 h-8" />
                 </div>
                 <div>
-                    <h3 className="text-lg font-heading font-semibold text-dark-gray">Manzilimiz</h3>
-                    <p className="text-medium-gray">Toshkent shahri Yakkasaroy tumani Sh.Rustaveli ko'chasi 8 uy</p>
+                    <h3 className="text-lg font-heading font-semibold text-dark-gray">{t("contactPage.info.address.title")}</h3>
+                    <p className="text-medium-gray">{t("contactPage.info.address.value")}</p>
                 </div>
             </Card>
             <Card className="p-6 flex items-start gap-6" shadow={false}>
@@ -81,8 +83,8 @@ const ContactPage: React.FC = () => {
                     <PhoneIcon className="w-8 h-8" />
                 </div>
                  <div>
-                    <h3 className="text-lg font-heading font-semibold text-dark-gray">Telefon raqam</h3>
-                    <p className="text-medium-gray">+998 55 510 31 31</p>
+                    <h3 className="text-lg font-heading font-semibold text-dark-gray">{t("contactPage.info.phone.title")}</h3>
+                    <p className="text-medium-gray">{t("contactPage.info.phone.value")}</p>
                 </div>
             </Card>
              <Card className="p-6 flex items-start gap-6" shadow={false}>
@@ -90,10 +92,10 @@ const ContactPage: React.FC = () => {
                     <EnvelopeIcon className="w-8 h-8" />
                 </div>
                  <div>
-                    <h3 className="text-lg font-heading font-semibold text-dark-gray">Elektron Aloqa</h3>
+                    <h3 className="text-lg font-heading font-semibold text-dark-gray">{t("contactPage.info.email.title")}</h3>
                      <div className="mt-2 space-y-1 text-medium-gray">
-                        <p><strong>Umail:</strong> kbu-2025@umail.uz</p>
-                        <p><strong>E-XAT:</strong> KBU25@exat.uz</p>
+                        <p><strong>{t("contactPage.info.email.umail")}:</strong> {t("contactPage.info.email.umailValue")}</p>
+                        <p><strong>{t("contactPage.info.email.exat")}:</strong> {t("contactPage.info.email.exatValue")}</p>
                     </div>
                 </div>
             </Card>
@@ -102,10 +104,10 @@ const ContactPage: React.FC = () => {
                     <ClipboardDocumentCheckIcon className="w-8 h-8" />
                 </div>
                  <div>
-                    <h3 className="text-lg font-heading font-semibold text-dark-gray">Tashkilot Rekvizitlari</h3>
+                    <h3 className="text-lg font-heading font-semibold text-dark-gray">{t("contactPage.info.details.title")}</h3>
                     <div className="mt-2 space-y-1 text-medium-gray">
-                        <p><strong>STIR (INN):</strong> 555103131</p>
-                        <p><strong>EDO:</strong> Kichik biznes uyushmasi</p>
+                        <p><strong>{t("contactPage.info.details.tin")}:</strong> {t("contactPage.info.details.tinValue")}</p>
+                        <p><strong>{t("contactPage.info.details.edo")}:</strong> {t("contactPage.info.details.edoValue")}</p>
                     </div>
                 </div>
             </Card>
@@ -115,22 +117,22 @@ const ContactPage: React.FC = () => {
           <Card className="p-8">
             {formSubmitted ? (
                  <div className="bg-accent-green/10 border-l-4 border-accent-green text-accent-green p-6 rounded-md text-center">
-                    <h4 className="font-bold text-xl mb-2">Rahmat!</h4>
-                    <p>Xabaringiz muvaffaqiyatli yuborildi. Tez orada siz bilan bog'lanamiz.</p>
+                    <h4 className="font-bold text-xl mb-2">{t("contactPage.form.success.title")}</h4>
+                    <p>{t("contactPage.form.success.description")}</p>
                 </div>
             ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <h3 className="text-2xl font-heading font-bold text-dark-gray mb-4">Murojaat yuborish</h3>
+                    <h3 className="text-2xl font-heading font-bold text-dark-gray mb-4">{t("contactPage.form.title")}</h3>
                     <div>
-                        <label htmlFor="name" className="block text-sm font-medium text-medium-gray mb-1">To'liq ismingiz</label>
+                        <label htmlFor="name" className="block text-sm font-medium text-medium-gray mb-1">{t("contactPage.form.name.label")}</label>
                         <input type="text" id="name" required value={formData.name} onChange={handleChange} className="mt-1 block w-full px-4 py-2 bg-white text-dark-gray border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green placeholder-gray-400" />
                     </div>
                     <div>
-                        <label htmlFor="email" className="block text-sm font-medium text-medium-gray mb-1">Elektron pochta</label>
+                        <label htmlFor="email" className="block text-sm font-medium text-medium-gray mb-1">{t("contactPage.form.email.label")}</label>
                         <input type="email" id="email" required value={formData.email} onChange={handleChange} className="mt-1 block w-full px-4 py-2 bg-white text-dark-gray border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-green focus:border-primary-green placeholder-gray-400" />
                     </div>
                     <div>
-                        <label htmlFor="message" className="block text-sm font-medium text-medium-gray mb-1">Xabaringiz</label>
+                        <label htmlFor="message" className="block text-sm font-medium text-medium-gray mb-1">{t("contactPage.form.message.label")}</label>
                         <textarea 
                             id="message" 
                             rows={5} 
@@ -140,7 +142,7 @@ const ContactPage: React.FC = () => {
                         />
                         {error && <p className="text-sm text-error-red mt-1">{error}</p>}
                     </div>
-                    <Button type="submit" variant="primary" size="lg" className="w-full">Yuborish</Button>
+                    <Button type="submit" variant="primary" size="lg" className="w-full">{t("contactPage.form.submit")}</Button>
                 </form>
             )}
           </Card>

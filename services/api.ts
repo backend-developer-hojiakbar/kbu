@@ -2,14 +2,29 @@ import { Service, ServiceCategory, NewsArticle, EducationResource, User, ChatMes
 
 const API_BASE_URL = 'http://127.0.0.1:8000/api';
 
-// Helper function to handle API requests
-// Helper function to handle API requests
+// Helper function to get current language
+const getCurrentLanguage = (): string => {
+  if (typeof window !== 'undefined') {
+    // Check for language change event first
+    const event = new CustomEvent('languageChanged');
+    // Get language from localStorage
+    const storedLang = localStorage.getItem('language');
+    if (storedLang) {
+      return storedLang;
+    }
+  }
+  return 'uz'; // default language
+};
+
 // Helper function to handle API requests
 const apiRequest = async (endpoint: string, options: RequestInit = {}) => {
   const url = `${API_BASE_URL}${endpoint}`;
+  const currentLanguage = getCurrentLanguage();
+  
   const defaultOptions: RequestInit = {
     headers: {
       'Content-Type': 'application/json',
+      'Accept-Language': currentLanguage,
       ...options.headers,
     },
     ...options,

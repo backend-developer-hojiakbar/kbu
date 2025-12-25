@@ -17,11 +17,13 @@ import StartupMentorPage from './components/StartupMentorPage';
 import LoginPage from './components/LoginPage'; // Add this import
 import AdminPanel from './components/AdminPanel'; // Add this import
 import { Page, Service, User } from './types';
+import { useTranslation } from './utils/translation';
 import AnnouncementBanner from './components/common/AnnouncementBanner';
 import PublicOfferModal from './components/PublicOfferModal';
 import AccessibilityPanel from './components/AccessibilityPanel';
 
 const App: React.FC = () => {
+  const { t } = useTranslation(); // Add translation hook
   const [currentPage, setCurrentPage] = useState<Page>(Page.Home);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   // Change to store service ID instead of the whole service object

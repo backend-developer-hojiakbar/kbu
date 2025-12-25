@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import { UniversalAccessIcon, SpeakerWaveIcon, ArrowPathIcon, PlusIcon, MinusIcon } from '../constants';
+import { useTranslation } from '../utils/translation'; // Added import
 
 interface AccessibilityPanelProps {
     isOpen: boolean;
@@ -15,6 +16,7 @@ interface AccessibilityPanelProps {
 }
 
 const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({ isOpen, isHighContrast, fontSize, handlers }) => {
+    const { t } = useTranslation(); // Added translation hook
 
     const handleTextToSpeech = () => {
         const selection = window.getSelection();
@@ -28,7 +30,7 @@ const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({ isOpen, isHighC
             utterance.lang = 'uz-UZ';
             window.speechSynthesis.speak(utterance);
         } else {
-            alert("Iltimos, o'qish uchun matnni tanlang.");
+            alert(t("accessibilityPanel.alerts.selectText"));
         }
     };
 
@@ -40,12 +42,12 @@ const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({ isOpen, isHighC
         <div className="access-panel-container-header" role="dialog" aria-modal="true" aria-labelledby="access-panel-title">
             <div className="access-panel animate-fade-in-down">
                 <div className="access-panel-header">
-                    <h3 id="access-panel-title">Maxsus imkoniyatlar</h3>
+                    <h3 id="access-panel-title">{t("accessibilityPanel.title")}</h3>
                     <button 
                         onClick={handlers.resetAccessibility} 
                         className="p-1 rounded-full text-medium-gray hover:bg-gray-200"
-                        aria-label="Sozlamalarni tiklash"
-                        title="Sozlamalarni tiklash"
+                        aria-label={t("accessibilityPanel.resetSettings")}
+                        title={t("accessibilityPanel.resetSettings")}
                     >
                         <ArrowPathIcon className="w-5 h-5" />
                     </button>
@@ -53,7 +55,7 @@ const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({ isOpen, isHighC
 
                 {/* High Contrast */}
                 <div className="access-control">
-                    <label htmlFor="high-contrast-toggle">Yuqori kontrast</label>
+                    <label htmlFor="high-contrast-toggle">{t("accessibilityPanel.highContrast.label")}</label>
                     <label className="switch">
                         <input 
                             id="high-contrast-toggle"
@@ -67,21 +69,25 @@ const AccessibilityPanel: React.FC<AccessibilityPanelProps> = ({ isOpen, isHighC
                 
                 {/* Font Size */}
                 <div className="access-control">
-                    <label>Shrift o'lchami</label>
+                    <label>{t("accessibilityPanel.fontSize.label")}</label>
                     <div className="flex items-center gap-1">
-                        <button onClick={handlers.decreaseFont} disabled={fontSize <= -2} className="p-1 rounded-md bg-gray-200 disabled:opacity-50" aria-label="Shriftni kichraytirish"><MinusIcon className="w-5 h-5"/></button>
+                        <button onClick={handlers.decreaseFont} disabled={fontSize <= -2} className="p-1 rounded-md bg-gray-200 disabled:opacity-50" aria-label={t("accessibilityPanel.fontSize.decrease")}>
+                            <MinusIcon className="w-5 h-5"/>
+                        </button>
                         <span className="w-6 text-center font-bold text-dark-gray">{fontSize > 0 ? `+${fontSize}` : fontSize}</span>
-                        <button onClick={handlers.increaseFont} disabled={fontSize >= 4} className="p-1 rounded-md bg-gray-200 disabled:opacity-50" aria-label="Shriftni kattalashtirish"><PlusIcon className="w-5 h-5"/></button>
+                        <button onClick={handlers.increaseFont} disabled={fontSize >= 4} className="p-1 rounded-md bg-gray-200 disabled:opacity-50" aria-label={t("accessibilityPanel.fontSize.increase")}>
+                            <PlusIcon className="w-5 h-5"/>
+                        </button>
                     </div>
                 </div>
                 
                 {/* Text to Speech */}
                 <div className="access-control">
-                     <label>Matnni o'qish</label>
+                     <label>{t("accessibilityPanel.textToSpeech.label")}</label>
                      <button 
                         onClick={handleTextToSpeech}
                         className="p-2 rounded-md bg-gray-200 hover:bg-gray-300"
-                        aria-label="Tanlangan matnni o'qish"
+                        aria-label={t("accessibilityPanel.textToSpeech.readSelected")}
                      >
                         <SpeakerWaveIcon className="w-5 h-5" />
                      </button>
